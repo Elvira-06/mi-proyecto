@@ -1,0 +1,1 @@
+# Reporte 08: Resumen de Despacho & Movimientos\n\nIncluye Modelo (`model.py`), Controlador (`controller.py`, `routes.py`) y Vista (`templates/`). La generación PDF común del proyecto base se conserva; el contenido y cálculos específicos se implementarán paso a paso.\n
