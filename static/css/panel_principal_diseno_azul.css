@@ -1,0 +1,280 @@
+
+/* AutoAssembly MES · Rediseño del panel principal azul/cian/morado */
+body:has(.aa-dashboard){
+ background:
+  radial-gradient(ellipse at 5% 0%,#dff8ff 0,transparent 36%),
+  radial-gradient(ellipse at 95% 8%,#e9e2ff 0,transparent 34%),
+  linear-gradient(135deg,#eaf7ff,#f4f5ff 55%,#e4fbff)!important;
+}
+body:has(.aa-dashboard) .main{background:transparent!important}
+.aa-dashboard{gap:14px!important}
+.aa-hero{
+ border:1px solid #a7dcf7!important;
+ border-radius:26px!important;
+ background:linear-gradient(120deg,#f7fcff 0%,#dceeff 44%,#d8f8ff 100%)!important;
+ box-shadow:0 12px 30px rgba(16,93,165,.18)!important;
+}
+.aa-hero-copy{padding-left:34px!important}
+.aa-script{color:#163b78!important}
+.aa-hero h1{color:#102e68!important}
+.aa-hero h1 em{
+ background:linear-gradient(100deg,#702bd1,#087fc4,#10b9cb);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;
+}
+.aa-hero-copy p{color:#234c7b!important}
+.aa-hero-btn{
+ background:linear-gradient(105deg,#702bd1 0%,#1b69d2 52%,#08b8ce 100%)!important;
+ box-shadow:0 7px 18px #1769cb40!important;
+}
+.aa-hero-photo{
+ background-image:linear-gradient(90deg,#e5f4ff00,transparent 18%),url('../img/banner-ingeniera-autoassembly.webp')!important;
+ background-position:center!important;background-size:cover!important;
+}
+.aa-hero-note{
+ color:#fff!important;
+ background:linear-gradient(110deg,#5b29c7,#1267c9 70%,#079fcb)!important;
+ text-shadow:0 2px 8px #082d7855!important;
+}
+.aa-heart{color:#13c5df!important}
+.aa-stat{
+ border:1px solid #b7dff2!important;
+ border-radius:22px!important;
+ box-shadow:0 8px 20px rgba(27,91,156,.13)!important;
+ color:#16376d!important;
+}
+.stat-pink{background:linear-gradient(125deg,#fff8ff,#f2ddff)!important}
+.stat-violet{background:linear-gradient(125deg,#f8fbff,#dcecff)!important}
+.stat-teal{background:linear-gradient(125deg,#f5ffff,#d7f8f5)!important}
+.stat-rose{background:linear-gradient(125deg,#fffaff,#e8e3ff)!important}
+.aa-stat-icon{
+ background:linear-gradient(145deg,#dc53d5,#8b39d1)!important;
+ color:#fff!important;box-shadow:0 6px 15px #7d3bc333!important;
+}
+.stat-violet .aa-stat-icon{background:linear-gradient(145deg,#13c9e2,#087acb)!important}
+.stat-teal .aa-stat-icon{background:linear-gradient(145deg,#36dfbd,#079eaa)!important}
+.stat-rose .aa-stat-icon{background:linear-gradient(145deg,#8e58e7,#4528bd)!important}
+.aa-stat strong,.aa-stat b{color:#14376f!important}
+.aa-stat small{
+ background:#f0dfff!important;color:#6428a8!important;
+}
+.stat-violet small{background:#d8efff!important;color:#086caa!important}
+.stat-teal small{background:#d0f7ed!important;color:#087c69!important}
+.stat-rose small{background:#e7e0ff!important;color:#5930a8!important}
+.aa-main-grid{gap:14px!important}
+.aa-panel{
+ border:1px solid #b9dff1!important;border-radius:22px!important;
+ background:rgba(255,255,255,.96)!important;
+ box-shadow:0 10px 25px rgba(24,83,151,.14)!important;
+}
+.aa-performance-head{
+ background:linear-gradient(105deg,#5726c8 0%,#2859d6 52%,#08b8d0 100%)!important;
+ color:#fff!important;
+}
+.aa-performance-title h2{color:#fff!important}
+.aa-performance-title p{color:#e4f5ff!important}
+.aa-performance-icon{
+ background:#ffffff25!important;border:1px solid #ffffff55!important;color:#fff!important;
+}
+.aa-period-pill{
+ background:#e7faff!important;color:#075b9e!important;
+ border:1px solid #b4eafa!important;
+}
+.aa-efficiency-card,.aa-activity-card{
+ background:linear-gradient(145deg,#fff 0%,#f6fbff 100%)!important;
+ border:1px solid #d0e7f5!important;border-radius:18px!important;
+}
+.aa-section-kicker{color:#087fac!important;letter-spacing:1px!important}
+.aa-efficiency-card h3,.aa-activity-card h3{color:#173c78!important}
+.aa-donut{
+ background:conic-gradient(#09c4e0 0 38%,#275be0 38% 68%,#812bd1 68% 86%,#d94bd1 86% 100%)!important;
+ box-shadow:0 7px 18px #1c77c326!important;
+}
+.aa-donut:before{background:#fff!important}
+.aa-donut strong,.aa-donut span{color:#16376f!important}
+.aa-legend{color:#31527d!important}
+.aa-legend b{color:#14376f!important}
+.l-pink{background:#d94bd1!important}.l-purple{background:#812bd1!important}.l-teal{background:#09b9d1!important}
+.aa-bars{
+ border-bottom:1px solid #b8d8ed!important;
+ background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e3eff8 32px)!important;
+}
+.aa-bar-col b,.aa-bar-col small{color:#31527d!important}
+.aa-bar-col i{background:linear-gradient(180deg,#12c7df,#2659dc 68%,#812bd1)!important}
+.aa-chart-foot{color:#31527d!important}
+.aa-chart-foot>span i{background:#0bbbd1!important}
+.aa-alerts .aa-panel-head,.aa-recent .aa-panel-head{
+ background:linear-gradient(105deg,#e5f2ff,#e8e2ff 58%,#d8f8fb)!important;
+ color:#163a78!important;border-bottom:1px solid #c6e2f2!important;
+}
+.aa-alerts .aa-panel-head h2,.aa-recent .aa-panel-head h2{color:#163a78!important}
+.aa-panel-head>a{
+ background:#fff!important;color:#5428ae!important;border:1px solid #d5c8f1!important;
+}
+.aa-alert-row,.aa-recent-row{
+ border-bottom:1px solid #e5eff7!important;color:#183b70!important;
+}
+.aa-alert-row small,.aa-recent-row small{color:#607c9e!important}
+.aa-alert-row>strong,.aa-recent-row time{color:#4f62a1!important}
+.aa-alert-symbol.danger{background:#fff0d7!important;color:#b86b00!important}
+.aa-alert-symbol{background:#d8f7ed!important;color:#07815e!important}
+.aa-recent-row>span{background:#e8e1ff!important;color:#6b32c4!important}
+.aa-empty{color:#607c9e!important}
+.aa-bottom-stats .aa-mini-card{
+ border:1px solid #c6e3f2!important;border-radius:18px!important;
+ box-shadow:0 7px 18px #1c5e9415!important;
+}
+.aa-mini-card b{color:#173b77!important}
+.aa-mini-card small{color:#607c9e!important}
+.mini-orange{background:linear-gradient(120deg,#fff,#fff0e4)!important}
+.mini-teal{background:linear-gradient(120deg,#fff,#dcfaf5)!important}
+.mini-purple{background:linear-gradient(120deg,#fff,#eee5ff)!important}
+.mini-pink{background:linear-gradient(120deg,#fff,#f9e5ff)!important}
+.mini-orange>span{background:#ffe0c4!important;color:#bd691b!important}
+.mini-teal>span{background:#c9f5e9!important;color:#078e83!important}
+.mini-purple>span{background:#e2d5ff!important;color:#7135c1!important}
+.mini-pink>span{background:#f5d5f1!important;color:#b52a9b!important}
+@media(max-width:760px){
+ .aa-hero{border-radius:18px!important}
+ .aa-hero-copy{padding:18px!important}
+ .aa-stat{border-radius:17px!important}
+ .aa-panel{border-radius:17px!important}
+}
+
+
+/* Ajuste de intensidad · colores más vivos sin perder claridad */
+body:has(.aa-dashboard){
+ background:
+  radial-gradient(ellipse at 5% 0%,#c9f1ff 0,transparent 38%),
+  radial-gradient(ellipse at 95% 8%,#e6caff 0,transparent 36%),
+  linear-gradient(135deg,#d9f2ff 0%,#eee7ff 52%,#d1f8f5 100%)!important;
+}
+.aa-hero{
+ border-color:#79cce9!important;
+ background:linear-gradient(120deg,#f3e5ff 0%,#cceaff 42%,#bff3f5 100%)!important;
+ box-shadow:0 12px 30px rgba(66,52,171,.20)!important;
+}
+.aa-hero h1 em{
+ background:linear-gradient(100deg,#a51cc7,#2358dc,#009eae)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+}
+.aa-hero-btn{
+ background:linear-gradient(105deg,#9d20c8 0%,#5144dc 50%,#00aebe 100%)!important;
+ box-shadow:0 7px 20px #6b36ce55!important;
+}
+.aa-heart{color:#00aebc!important;text-shadow:0 1px 8px #00b8d455!important}
+.stat-pink{background:linear-gradient(125deg,#ffe0fa,#f2c4f5)!important;border-color:#e58bdc!important}
+.stat-violet{background:linear-gradient(125deg,#d9f3ff,#b9e5fa)!important;border-color:#7ccbe8!important}
+.stat-teal{background:linear-gradient(125deg,#d5fff5,#aaf0e5)!important;border-color:#72d9c8!important}
+.stat-rose{background:linear-gradient(125deg,#f1e3ff,#d9c8ff)!important;border-color:#b99aef!important}
+.aa-stat-icon{background:linear-gradient(145deg,#ed35bd,#9228c8)!important}
+.stat-violet .aa-stat-icon{background:linear-gradient(145deg,#12c8df,#087bc9)!important}
+.stat-teal .aa-stat-icon{background:linear-gradient(145deg,#27d8b0,#079b9d)!important}
+.stat-rose .aa-stat-icon{background:linear-gradient(145deg,#9954eb,#5424bd)!important}
+.aa-panel{border-color:#9bcfe9!important}
+.aa-efficiency-card,.aa-activity-card{
+ background:linear-gradient(145deg,#fff 0%,#edf7ff 100%)!important;
+ border-color:#afd9ed!important;
+}
+.aa-section-kicker{color:#087f9e!important}
+.aa-alerts .aa-panel-head,.aa-recent .aa-panel-head{
+ background:linear-gradient(105deg,#d4eaff,#e2d1ff 56%,#bdf4f1)!important;
+ border-bottom-color:#a7d8e9!important;
+}
+.aa-panel-head>a{border-color:#c2a8ef!important;color:#6927b3!important}
+.aa-recent-row>span{background:#e8cafa!important;color:#8d20bb!important}
+.aa-bottom-stats .aa-mini-card{border-color:#a9d6e8!important}
+.mini-orange{background:linear-gradient(120deg,#fff,#ffe5ce)!important}
+.mini-teal{background:linear-gradient(120deg,#f4fffd,#c9f5e9)!important}
+.mini-purple{background:linear-gradient(120deg,#fff,#e5d5ff)!important}
+.mini-pink{background:linear-gradient(120deg,#fff,#f4d3f2)!important}
+
+
+/* FONDO DECORATIVO DEL PANEL PRINCIPAL · planta automotriz */
+body:has(.aa-dashboard){
+  background-color:#e9f4ff!important;
+  background-image:
+    linear-gradient(115deg,rgba(232,222,255,.84) 0%,rgba(216,241,255,.79) 48%,rgba(202,250,243,.82) 100%),
+    url('../img/fondos/autoassembly-planta-fondo.webp')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body:has(.aa-dashboard) .main{
+  background:transparent!important;
+}
+body:has(.aa-dashboard) .topbar{
+  background:rgba(255,255,255,.88)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 8px 24px rgba(35,74,135,.10)!important;
+  backdrop-filter:blur(14px)!important;
+}
+body:has(.aa-dashboard) .aa-hero,
+body:has(.aa-dashboard) .aa-stat,
+body:has(.aa-dashboard) .aa-panel,
+body:has(.aa-dashboard) .aa-bottom-stats .aa-mini-card{
+  backdrop-filter:blur(12px);
+}
+body:has(.aa-dashboard) .aa-hero{
+  background:linear-gradient(115deg,rgba(255,249,255,.94),rgba(221,239,255,.91) 48%,rgba(212,250,247,.92))!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 16px 38px rgba(38,68,130,.19)!important;
+}
+body:has(.aa-dashboard) .aa-stat{
+  box-shadow:0 10px 26px rgba(33,66,126,.16)!important;
+}
+body:has(.aa-dashboard) .aa-panel{
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 14px 32px rgba(32,65,122,.16)!important;
+}
+body:has(.aa-dashboard) .aa-bottom-stats .aa-mini-card{
+  box-shadow:0 9px 24px rgba(32,65,122,.14)!important;
+}
+@media(max-width:760px){
+  body:has(.aa-dashboard){background-attachment:scroll!important;background-position:center!important}
+}
+@media print{
+  body:has(.aa-dashboard){background:#fff!important;background-image:none!important}
+}
+
+/* PANEL PRINCIPAL · fondo fotográfico visible con tarjetas translúcidas */
+body:has(.aa-dashboard){
+  background-color:#dceaf8!important;
+  background-image:url('../img/fondos/autoassembly-planta-fondo.webp')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body:has(.aa-dashboard) .main{background:transparent!important}
+body:has(.aa-dashboard) .topbar{
+  background:rgba(255,255,255,.68)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+  backdrop-filter:blur(12px)!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+}
+body:has(.aa-dashboard) .aa-hero{
+  background:linear-gradient(115deg,rgba(255,249,255,.68),rgba(221,239,255,.64) 48%,rgba(212,250,247,.66))!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+  backdrop-filter:blur(8px)!important;
+}
+body:has(.aa-dashboard) .aa-stat.stat-pink{background:rgba(255,224,250,.70)!important}
+body:has(.aa-dashboard) .aa-stat.stat-violet{background:rgba(217,243,255,.70)!important}
+body:has(.aa-dashboard) .aa-stat.stat-teal{background:rgba(213,255,245,.70)!important}
+body:has(.aa-dashboard) .aa-stat.stat-rose{background:rgba(241,227,255,.70)!important}
+body:has(.aa-dashboard) .aa-stat,
+body:has(.aa-dashboard) .aa-panel,
+body:has(.aa-dashboard) .aa-bottom-stats .aa-mini-card{
+  -webkit-backdrop-filter:blur(9px)!important;
+  backdrop-filter:blur(9px)!important;
+}
+body:has(.aa-dashboard) .aa-panel{background:rgba(255,255,255,.76)!important}
+body:has(.aa-dashboard) .aa-efficiency-card,
+body:has(.aa-dashboard) .aa-activity-card{background:rgba(250,253,255,.78)!important}
+body:has(.aa-dashboard) .aa-bottom-stats .mini-orange{background:rgba(255,229,206,.76)!important}
+body:has(.aa-dashboard) .aa-bottom-stats .mini-teal{background:rgba(201,245,233,.76)!important}
+body:has(.aa-dashboard) .aa-bottom-stats .mini-purple{background:rgba(229,213,255,.76)!important}
+body:has(.aa-dashboard) .aa-bottom-stats .mini-pink{background:rgba(244,211,242,.76)!important}
+@media(max-width:760px){body:has(.aa-dashboard){background-attachment:scroll!important}}
+@media print{body:has(.aa-dashboard){background:#fff!important;background-image:none!important}}

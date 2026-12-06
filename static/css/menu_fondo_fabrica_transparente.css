@@ -1,0 +1,148 @@
+/* Menú lateral AutoAssembly: fotografía de fábrica visible con acabado rosa/lavanda */
+body:not(.login-page) .sidebar {
+  position: sticky !important;
+  isolation: isolate;
+  background-color: #8d1a86 !important;
+  background-image:
+    linear-gradient(180deg, rgba(214, 24, 151, .66) 0%, rgba(139, 24, 133, .58) 48%, rgba(73, 19, 104, .66) 100%),
+    url('../img/fondos/autoassembly-planta-fondo.jpg') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  border-right: 1px solid rgba(255,255,255,.35) !important;
+  box-shadow: 8px 0 28px rgba(89, 18, 92, .22) !important;
+}
+body:not(.login-page) .sidebar .brand,
+body:not(.login-page) .sidebar .brand strong,
+body:not(.login-page) .sidebar .brand strong em,
+body:not(.login-page) .sidebar .brand small,
+body:not(.login-page) .sidebar .nav-heading {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgba(69, 12, 76, .5) !important;
+}
+body:not(.login-page) .sidebar .brand-car { color: #fff !important; filter: drop-shadow(0 4px 8px rgba(70,12,70,.4)); }
+body:not(.login-page) .sidebar .nav-link,
+body:not(.login-page) .sidebar .nav-link.active {
+  background: linear-gradient(105deg, rgba(246, 38, 166, .88), rgba(202, 22, 143, .84)) !important;
+  border: 1px solid rgba(255,255,255,.5) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(61, 10, 67, .25), inset 0 1px 1px rgba(255,255,255,.35) !important;
+}
+body:not(.login-page) .sidebar .module-accordion,
+body:not(.login-page) .sidebar .module-accordion.is-open {
+  background: rgba(255,255,255,.86) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  border-left: 4px solid #f32aa0 !important;
+  box-shadow: 0 7px 18px rgba(50, 12, 67, .22) !important;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+body:not(.login-page) .sidebar .module-accordion:nth-child(3n+2) { border-left-color: #b83cc0 !important; }
+body:not(.login-page) .sidebar .module-accordion:nth-child(3n) { border-left-color: #08afb3 !important; }
+body:not(.login-page) .sidebar .module-accordion-trigger,
+body:not(.login-page) .sidebar .module-accordion.is-open .module-accordion-trigger {
+  background: transparent !important;
+  background-image: none !important;
+}
+body:not(.login-page) .sidebar .module-accordion-name b { color: #30234f !important; text-shadow: none !important; }
+body:not(.login-page) .sidebar .module-submenu { background: rgba(255,255,255,.82) !important; border-radius: 0 0 12px 12px !important; }
+body:not(.login-page) .sidebar .module-submenu a { background: rgba(255,255,255,.92) !important; }
+body:not(.login-page) .sidebar .module-chevron { box-shadow: 0 4px 10px rgba(0,130,150,.28) !important; }
+@media (max-width: 760px) {
+  body:not(.login-page) .sidebar {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    background-position: center top !important;
+    background-size: cover !important;
+    background-attachment: scroll !important;
+  }
+}
+@media print { body:not(.login-page) .sidebar { display: none !important; } }
+
+/* DISEÑO APROBADO: fábrica visible + cristal rosa/morado/cian */
+.sidebar,
+body:not(.login-page) .sidebar {
+  position: relative !important;
+  isolation: isolate !important;
+  background-color: #29104f !important;
+  background-image:
+    linear-gradient(180deg, rgba(56, 8, 83, .24), rgba(35, 10, 74, .42)),
+    url("../img/fondos/autoassembly-planta-fondo.jpg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  border-right: 1px solid rgba(255, 111, 220, .45) !important;
+  box-shadow: 10px 0 35px rgba(65, 12, 95, .22) !important;
+}
+.sidebar::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(145deg, rgba(255, 45, 190, .18), transparent 38%, rgba(50, 214, 255, .12)) !important;
+}
+.sidebar .brand strong { color: #fff !important; text-shadow: 0 2px 12px rgba(65,0,80,.65) !important; }
+.sidebar .brand strong em { color: #ffb4ec !important; }
+.sidebar .brand small { color: #fff0ff !important; text-shadow: 0 1px 8px #3b075e !important; }
+.sidebar .brand-car { color: #ff55c8 !important; filter: drop-shadow(0 4px 12px rgba(255, 35, 190, .65)) !important; }
+.sidebar .nav-heading { color: #fff !important; text-shadow: 0 2px 8px #3b075e !important; }
+.sidebar .module-accordion,
+.sidebar .module-accordion.is-open {
+  background: linear-gradient(120deg, rgba(255,255,255,.79), rgba(244,235,255,.67)) !important;
+  background-image: linear-gradient(120deg, rgba(255,255,255,.79), rgba(244,235,255,.67)) !important;
+  border: 1px solid rgba(255,255,255,.88) !important;
+  border-left: 4px solid #ff35bd !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 22px rgba(38, 4, 74, .28), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(145%) !important;
+  backdrop-filter: blur(10px) saturate(145%) !important;
+}
+.sidebar .module-accordion:nth-child(3n+2) { border-left-color: #a84cff !important; }
+.sidebar .module-accordion:nth-child(3n) { border-left-color: #12cde0 !important; }
+.sidebar .module-accordion-trigger,
+.sidebar .module-accordion.is-open .module-accordion-trigger {
+  background: transparent !important;
+  background-image: none !important;
+}
+.sidebar .module-accordion-trigger img {
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow: 0 3px 12px rgba(53,12,88,.22) !important;
+}
+.sidebar .module-accordion-name b { color: #28134f !important; text-shadow: 0 1px 0 rgba(255,255,255,.65) !important; }
+.sidebar .module-accordion-name small { background: linear-gradient(105deg,#ff28a8,#a52bda) !important; }
+.sidebar .module-chevron {
+  background: linear-gradient(145deg,#16d5df,#087eae) !important;
+  box-shadow: 0 4px 13px rgba(0,185,220,.4), inset 0 1px 2px rgba(255,255,255,.65) !important;
+}
+.sidebar .module-submenu {
+  background: rgba(255,255,255,.28) !important;
+  border-left: 2px solid rgba(255,67,192,.85) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
+.sidebar .module-submenu a,
+.sidebar .module-submenu a:visited {
+  background: rgba(255,255,255,.78) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  color: #382052 !important;
+}
+.sidebar .module-submenu a:hover,
+.sidebar .module-submenu a.current { background: rgba(255,226,248,.92) !important; color: #a51a8c !important; }
+@media (max-width: 760px) {
+  .sidebar,
+  body:not(.login-page) .sidebar {
+    background-color: #29104f !important;
+    background-image:
+      linear-gradient(180deg, rgba(56,8,83,.22), rgba(35,10,74,.40)),
+      url("../img/fondos/autoassembly-planta-fondo.jpg") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    padding-bottom: 26px !important;
+  }
+}

@@ -1,0 +1,38 @@
+/* Tablas de los 20 módulos: cada módulo tiene su propia paleta de colores.
+   Solo cambia el color de las tablas dentro de /modulo/N (encabezado, filas, hover y bordes).
+   No modifica textos, botones, datos ni otras secciones. */
+body[data-page^="/modulo/"] .main .table-wrap,
+body[data-page^="/modulo/"] .main .technical-table-panel{border:2px solid var(--tm-borde)!important;box-shadow:0 10px 26px var(--tm-sombra)!important}
+body[data-page^="/modulo/"] .main .table-wrap table thead th{background:linear-gradient(120deg,var(--tm-a),var(--tm-b))!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.35)!important;border-bottom:3px solid var(--tm-c)!important;text-shadow:0 1px 2px rgba(0,0,0,.18)!important}
+body[data-page^="/modulo/"] .main .table-wrap table thead th:nth-child(even){background:linear-gradient(120deg,var(--tm-b),var(--tm-c))!important;color:#fff!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody td{background:var(--tm-fila1)!important;color:#22284d!important;border-right:1px solid var(--tm-borde)!important;border-bottom:1px solid var(--tm-borde)!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody tr:nth-child(even) td{background:var(--tm-fila2)!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody tr:hover td,
+body[data-page^="/modulo/"] .main .table-wrap table tbody tr:nth-child(even):hover td{background:var(--tm-hover)!important;color:#1b1f45!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody tr{background:var(--tm-fila1)!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody tr:nth-child(even){background:var(--tm-fila2)!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody tr:hover,
+body[data-page^="/modulo/"] .main .table-wrap table tbody tr:nth-child(even):hover{background:var(--tm-hover)!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody td.actions{align-self:stretch!important}
+body[data-page^="/modulo/"] .main .table-wrap table tbody td:first-child{box-shadow:inset 4px 0 0 var(--tm-a)!important}
+
+body[data-page="/modulo/1"],body[data-page^="/modulo/1/"]{--tm-a:#af1d7e;--tm-b:#cc2461;--tm-c:#d83137;--tm-fila1:#fde2f4;--tm-fila2:#fbd0dd;--tm-hover:#faa8d4;--tm-borde:#e6a8d1;--tm-sombra:#a3297a33}
+body[data-page="/modulo/2"],body[data-page^="/modulo/2/"]{--tm-a:#af1d4e;--tm-b:#cc242a;--tm-c:#d86331;--tm-fila1:#fde2eb;--tm-fila2:#fbd1d0;--tm-hover:#faa8b8;--tm-borde:#e6a8bd;--tm-sombra:#a3295233}
+body[data-page="/modulo/3"],body[data-page^="/modulo/3/"]{--tm-a:#af1d29;--tm-b:#cc4824;--tm-c:#d88d31;--tm-fila1:#fde2e4;--tm-fila2:#fbdcd0;--tm-hover:#faaca8;--tm-borde:#e6a8ad;--tm-sombra:#a3293333}
+body[data-page="/modulo/4"],body[data-page^="/modulo/4/"]{--tm-a:#ba3412;--tm-b:#cf5417;--tm-c:#e66b19;--tm-fila1:#fde7e2;--tm-fila2:#fbe8d0;--tm-hover:#fac3a8;--tm-borde:#e6b4a8;--tm-sombra:#a3412933}
+body[data-page="/modulo/5"],body[data-page^="/modulo/5/"]{--tm-a:#ba6012;--tm-b:#cf8517;--tm-c:#e6a219;--tm-fila1:#fdefe2;--tm-fila2:#fbf4d0;--tm-hover:#fad9a8;--tm-borde:#e6c5a8;--tm-sombra:#a3622933}
+body[data-page="/modulo/6"],body[data-page^="/modulo/6/"]{--tm-a:#ba8712;--tm-b:#cfb017;--tm-c:#e6d119;--tm-fila1:#fdf5e2;--tm-fila2:#f8fbd0;--tm-hover:#faeda8;--tm-borde:#e6d3a8;--tm-sombra:#a37e2933}
+body[data-page="/modulo/7"],body[data-page^="/modulo/7/"]{--tm-a:#688415;--tm-b:#58a01c;--tm-c:#31ab21;--tm-fila1:#f7fde2;--tm-fila2:#e0fbd0;--tm-hover:#dbfaa8;--tm-borde:#d6e6a8;--tm-sombra:#85a32933}
+body[data-page="/modulo/8"],body[data-page^="/modulo/8/"]{--tm-a:#288415;--tm-b:#1ca02e;--tm-c:#21ab61;--tm-fila1:#e7fde2;--tm-fila2:#d0fbd8;--tm-hover:#abfaa8;--tm-borde:#b2e6a8;--tm-sombra:#3da32933}
+body[data-page="/modulo/9"],body[data-page^="/modulo/9/"]{--tm-a:#1daf4e;--tm-b:#24cc8e;--tm-c:#31d8d2;--tm-fila1:#e2fdeb;--tm-fila2:#d0fbee;--tm-hover:#a8face;--tm-borde:#a8e6bd;--tm-sombra:#29a35233}
+body[data-page="/modulo/10"],body[data-page^="/modulo/10/"]{--tm-a:#1daf7e;--tm-b:#24ccc6;--tm-c:#31a6d8;--tm-fila1:#e2fdf4;--tm-fila2:#d0fafb;--tm-hover:#a8faea;--tm-borde:#a8e6d1;--tm-sombra:#29a37a33}
+body[data-page="/modulo/11"],body[data-page^="/modulo/11/"]{--tm-a:#1dafa3;--tm-b:#24a7cc;--tm-c:#317cd8;--tm-fila1:#e2fdfb;--tm-fila2:#d0effb;--tm-hover:#a8f6fa;--tm-borde:#a8e6e1;--tm-sombra:#29a39933}
+body[data-page="/modulo/12"],body[data-page^="/modulo/12/"]{--tm-a:#1d9caf;--tm-b:#2483cc;--tm-c:#3158d8;--tm-fila1:#e2fafd;--tm-fila2:#d0e5fb;--tm-hover:#a8e4fa;--tm-borde:#a8dee6;--tm-sombra:#2993a333}
+body[data-page="/modulo/13"],body[data-page^="/modulo/13/"]{--tm-a:#1d7eaf;--tm-b:#2461cc;--tm-c:#3137d8;--tm-fila1:#e2f4fd;--tm-fila2:#d0ddfb;--tm-hover:#a8d4fa;--tm-borde:#a8d1e6;--tm-sombra:#297aa333}
+body[data-page="/modulo/14"],body[data-page^="/modulo/14/"]{--tm-a:#1d61af;--tm-b:#2440cc;--tm-c:#4d31d8;--tm-fila1:#e2effd;--tm-fila2:#d0d4fb;--tm-hover:#a8c3fa;--tm-borde:#a8c5e6;--tm-sombra:#2962a333}
+body[data-page="/modulo/15"],body[data-page^="/modulo/15/"]{--tm-a:#1d3faf;--tm-b:#2f24cc;--tm-c:#7431d8;--tm-fila1:#e2e8fd;--tm-fila2:#d6d0fb;--tm-hover:#a8b0fa;--tm-borde:#a8b6e6;--tm-sombra:#2945a333}
+body[data-page="/modulo/16"],body[data-page^="/modulo/16/"]{--tm-a:#211daf;--tm-b:#5c24cc;--tm-c:#a031d8;--tm-fila1:#e3e2fd;--tm-fila2:#e1d0fb;--tm-hover:#b6a8fa;--tm-borde:#aaa8e6;--tm-sombra:#2d29a333}
+body[data-page="/modulo/17"],body[data-page^="/modulo/17/"]{--tm-a:#491daf;--tm-b:#8924cc;--tm-c:#cd31d8;--tm-fila1:#eae2fd;--tm-fila2:#edd0fb;--tm-hover:#cca8fa;--tm-borde:#bba8e6;--tm-sombra:#4e29a333}
+body[data-page="/modulo/18"],body[data-page^="/modulo/18/"]{--tm-a:#721daf;--tm-b:#b824cc;--tm-c:#d831b4;--tm-fila1:#f2e2fd;--tm-fila2:#f9d0fb;--tm-hover:#e3a8fa;--tm-borde:#cca8e6;--tm-sombra:#7029a333}
+body[data-page="/modulo/19"],body[data-page^="/modulo/19/"]{--tm-a:#9c1daf;--tm-b:#cc24b0;--tm-c:#d83185;--tm-fila1:#fae2fd;--tm-fila2:#fbd0f1;--tm-hover:#faa8fa;--tm-borde:#dea8e6;--tm-sombra:#9329a333}
+body[data-page="/modulo/20"],body[data-page^="/modulo/20/"]{--tm-a:#af1da1;--tm-b:#cc2489;--tm-c:#d8315e;--tm-fila1:#fde2fb;--tm-fila2:#fbd0e7;--tm-hover:#faa8e7;--tm-borde:#e6a8e0;--tm-sombra:#a3299733}

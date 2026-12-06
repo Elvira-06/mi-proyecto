@@ -1,0 +1,140 @@
+/* AutoAssembly MES · tablas con colores intensos y superficies 100% opacas */
+:root{
+ --edith-pink:#ec159d; --edith-pink-dark:#b90b79; --edith-pink-soft:#f9d4ee;
+ --edith-teal:#08b8bd; --edith-teal-dark:#087f89; --edith-teal-soft:#c9f2f1;
+ --edith-ink:#172b59;
+}
+/* Panel y contenedor: impedir que el fondo industrial se transparente */
+.main .panel,
+.main .technical-table-panel,
+.main .module-fields-panel,
+.main .panel.technical-table-panel,
+.main .table-wrap,
+.main .report-table-wrap{
+ background:#fff!important;
+ background-image:none!important;
+ opacity:1!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ border:1px solid #e9c8e3!important;
+ box-shadow:0 9px 25px rgba(112,42,105,.13)!important;
+}
+.main .panel{border-radius:20px!important}
+.main .table-wrap,.main .report-table-wrap{
+ overflow:auto!important;border-radius:15px!important;padding:0!important;
+}
+.main .table-wrap table,.main .report-table-wrap table,.main table{
+ width:100%;border-collapse:separate!important;border-spacing:0!important;
+ background:#fff!important;color:var(--edith-ink)!important;opacity:1!important;
+}
+/* Cabeceras: rosa fuerte y turquesa fuerte alternados */
+.main .table-wrap thead th,.main .report-table-wrap thead th,.main table thead th,.main table th{
+ background:#ed32ad!important;background-image:linear-gradient(120deg,#f52caf,#dc1599)!important;
+ color:#fff!important;border:0!important;border-right:1px solid rgba(255,255,255,.42)!important;
+ padding:14px 13px!important;font-size:11px!important;font-weight:900!important;
+ letter-spacing:.55px!important;text-transform:uppercase!important;white-space:nowrap!important;
+ text-shadow:0 1px 1px rgba(80,0,55,.16)!important;
+}
+.main .table-wrap thead th:nth-child(even),.main .report-table-wrap thead th:nth-child(even),.main table thead th:nth-child(even){
+ background:#11bfc2!important;background-image:linear-gradient(120deg,#28d1d0,#079da9)!important;color:#073e59!important;
+}
+.main .table-wrap thead th:first-child,.main table thead th:first-child{border-top-left-radius:13px!important}
+.main .table-wrap thead th:last-child,.main table thead th:last-child{border-top-right-radius:13px!important;border-right:0!important}
+/* Celdas sólidas: alternancia visible rosa / turquesa */
+.main .table-wrap tbody td,.main .report-table-wrap tbody td,.main table tbody td{
+ background:#fff!important;color:#26345f!important;opacity:1!important;
+ padding:13px 13px!important;border-bottom:1px solid #e7c9e2!important;
+ border-right:1px solid #f0dce9!important;font-size:12px!important;vertical-align:middle!important;
+}
+.main .table-wrap tbody tr:nth-child(odd) td,.main table tbody tr:nth-child(odd) td{background:#fde8f6!important}
+.main .table-wrap tbody tr:nth-child(even) td,.main table tbody tr:nth-child(even) td{background:#def7f6!important}
+.main .table-wrap tbody tr:hover td,.main table tbody tr:hover td{background:#f8c9e9!important;color:#74105c!important}
+.main .table-wrap tbody tr:last-child td,.main table tbody tr:last-child td{border-bottom:0!important}
+.main td.empty,.main .empty{background:#fff!important;color:#435174!important;padding:28px!important;font-weight:700!important}
+/* Búsqueda y botones de acción con contraste coherente */
+.main .search-form input,.main input[type=search],.main input[name=q]{background:#fff!important;border:1px solid #d9c4df!important;color:#26345f!important}
+.main .btn-primary{background:linear-gradient(105deg,#ed159c,#c51c9c 55%,#08afb8)!important;color:#fff!important;border:0!important}
+.main .btn-soft{background:#d9f5f3!important;color:#087780!important;border:1px solid #a8e4e1!important}
+.main .status{background:#d7f7e9!important;color:#087c55!important;border:1px solid #9ee8c9!important}
+.main .actions a,.main .actions button{opacity:1!important}
+/* Mantener el color visible también en pantallas pequeñas */
+@media(max-width:760px){.main .table-wrap,.main .report-table-wrap{border-radius:12px!important}.main table th,.main table td{padding:10px 11px!important}}
+
+
+/* ===== Refuerzo de color para tablas de reportes y módulos =====
+   Filas con color visible (no blanco/transparente), conservando contraste. */
+.main .table-wrap table,
+.main .report-table-wrap table,
+.main .report-detail table,
+.main .panel table,
+.main table {
+  background: #fff7fc !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+.main .table-wrap thead th,
+.main .report-table-wrap thead th,
+.main .report-detail table thead th,
+.main .panel table thead th,
+.main table thead th {
+  background: linear-gradient(120deg, #e91e9b, #c51691) !important;
+  color: #ffffff !important;
+  border-right: 1px solid #ffffff70 !important;
+  border-bottom: 2px solid #0bb7b5 !important;
+  padding: 13px 12px !important;
+}
+.main .table-wrap thead th:nth-child(even),
+.main .report-table-wrap thead th:nth-child(even),
+.main .report-detail table thead th:nth-child(even),
+.main .panel table thead th:nth-child(even),
+.main table thead th:nth-child(even) {
+  background: linear-gradient(120deg, #12bfc0, #078f9b) !important;
+  color: #ffffff !important;
+}
+.main .table-wrap tbody td,
+.main .report-table-wrap tbody td,
+.main .report-detail table tbody td,
+.main .panel table tbody td,
+.main table tbody td {
+  background: #f9d9ee !important;
+  color: #26345f !important;
+  border-right: 1px solid #eab7d8 !important;
+  border-bottom: 1px solid #d8b5d5 !important;
+  padding: 12px 12px !important;
+  opacity: 1 !important;
+}
+.main .table-wrap tbody tr:nth-child(even) td,
+.main .report-table-wrap tbody tr:nth-child(even) td,
+.main .report-detail table tbody tr:nth-child(even) td,
+.main .panel table tbody tr:nth-child(even) td,
+.main table tbody tr:nth-child(even) td {
+  background: #c9f0ed !important;
+  border-right-color: #a6deda !important;
+  border-bottom-color: #a9dfdc !important;
+}
+.main .table-wrap tbody tr:hover td,
+.main .report-table-wrap tbody tr:hover td,
+.main .report-detail table tbody tr:hover td,
+.main .panel table tbody tr:hover td,
+.main table tbody tr:hover td {
+  background: #f4bddd !important;
+  color: #65104f !important;
+}
+.main .table-wrap tbody tr:nth-child(even):hover td,
+.main .report-table-wrap tbody tr:nth-child(even):hover td,
+.main .report-detail table tbody tr:nth-child(even):hover td,
+.main .panel table tbody tr:nth-child(even):hover td,
+.main table tbody tr:nth-child(even):hover td {
+  background: #a9e5df !important;
+  color: #07545c !important;
+}
+.main .table-wrap tbody td:first-child,
+.main .report-table-wrap tbody td:first-child,
+.main .report-detail table tbody td:first-child {
+  font-weight: 700 !important;
+}
+.main .table-wrap tbody tr:last-child td,
+.main .report-table-wrap tbody tr:last-child td,
+.main .report-detail table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}

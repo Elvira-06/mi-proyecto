@@ -1,0 +1,117 @@
+/* AUTOASSEMBLY MES · Carro rediseñado, botón "Inicio" con color y barra "Tu espacio de trabajo" a color
+   Se carga al final de base.html para ganarle a los estilos anteriores. */
+
+/* ---------- 1) CARRO DEL LOGO ---------- */
+body .sidebar .brand-car{
+  width:170px !important;
+  height:85px !important;
+  color:#e81798 !important;
+  filter:drop-shadow(0 6px 10px rgba(232,23,152,.55)) drop-shadow(0 0 14px rgba(8,175,179,.35)) !important;
+  animation:aaCarFloat 4s ease-in-out infinite;
+}
+body .sidebar .brand-car svg{width:100%;height:100%;overflow:visible}
+@keyframes aaCarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){body .sidebar .brand-car{animation:none}}
+
+/* ---------- 2) BOTÓN "INICIO" CON COLOR ---------- */
+body .sidebar nav > .nav-link{
+  background:linear-gradient(180deg,#ffffff,#ffeefa) !important;
+  border:2px solid #ff8fd6 !important;
+  box-shadow:0 8px 18px rgba(232,23,152,.30),inset 0 1px 1px #fff !important;
+  gap:10px !important;
+  font-size:15px !important;
+  font-weight:900 !important;
+  letter-spacing:.3px;
+}
+body .sidebar nav > .nav-link:hover,
+body .sidebar nav > .nav-link.active{
+  background:linear-gradient(180deg,#ffffff,#e6fffd) !important;
+  border-color:#08afb3 !important;
+  box-shadow:0 10px 22px rgba(8,175,179,.35),inset 0 1px 1px #fff !important;
+}
+/* el texto "Inicio" (texto directo del enlace) con degradado de color */
+body .sidebar nav > .nav-link{
+  color:#c4128a !important;
+  -webkit-text-fill-color:#c4128a;
+}
+body .sidebar nav > .nav-link .nav-icon{
+  display:grid !important;
+  place-items:center;
+  width:30px !important;
+  height:30px !important;
+  flex:0 0 30px !important;
+  border-radius:50%;
+  background:linear-gradient(145deg,#11c2c2,#078d9f) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff;
+  font-size:17px !important;
+  box-shadow:0 3px 8px rgba(8,157,165,.45);
+}
+
+/* ---------- 3) FILA "TU ESPACIO DE TRABAJO" CON COLOR ---------- */
+body:not(.login-page) .main > .topbar{
+  background:linear-gradient(100deg,#f32aa0 0%,#b43ab0 48%,#08afb3 100%) !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  border-radius:18px !important;
+  padding:10px 18px !important;
+  margin-bottom:16px;
+  box-shadow:0 10px 26px rgba(180,58,176,.35),inset 0 1px 1px rgba(255,255,255,.55) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+body:not(.login-page) .main > .topbar .eyebrow{
+  color:#ffe3f6 !important;
+  font-weight:800 !important;
+  letter-spacing:2px !important;
+}
+body:not(.login-page) .main > .topbar .topbar-title{
+  color:#ffffff !important;
+  font-size:21px !important;
+  font-weight:800 !important;
+  text-shadow:0 2px 8px rgba(70,5,80,.45);
+}
+body:not(.login-page) .main > .topbar .topbar-menu{
+  background:rgba(255,255,255,.95) !important;
+  color:#c4128a !important;
+  border-color:#fff !important;
+}
+body:not(.login-page) .main > .topbar .topbar-date,
+body:not(.login-page) .main > .topbar .notification,
+body:not(.login-page) .main > .topbar .topbar-settings,
+body:not(.login-page) .main > .topbar .profile{
+  background:rgba(255,255,255,.95) !important;
+  border-color:#fff !important;
+}
+body:not(.login-page) .main > .topbar .global-print-button{
+  background:linear-gradient(100deg,#ffe36e,#ffb347) !important;
+  color:#5a1456 !important;
+  border:0 !important;
+  font-weight:800;
+}
+
+@media print{
+  body:not(.login-page) .main > .topbar{display:none !important}
+}
+
+/* ---------- 4) TÍTULO EN UNA SOLA LÍNEA ---------- */
+body .sidebar .brand{width:100%;max-width:100%;box-sizing:border-box}
+body .sidebar .brand strong{
+  white-space:nowrap !important;
+  font-size:clamp(15px,5.4cqw,22px) !important;
+  letter-spacing:-.5px !important;
+  max-width:100%;
+}
+body .sidebar .brand small{
+  white-space:nowrap !important;
+  font-size:clamp(5.5px,2cqw,7px) !important;
+  letter-spacing:1px !important;
+  max-width:100%;
+}
+body .sidebar{container-type:inline-size}
+@supports not (font-size:1cqw){
+  body .sidebar .brand strong{font-size:18px !important}
+}
+
+/* Título del logo en una sola línea */
+body .sidebar .brand strong{white-space:nowrap !important;font-size:21px !important}
+body .sidebar .brand small{white-space:nowrap !important}

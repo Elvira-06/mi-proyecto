@@ -1,0 +1,157 @@
+/* AUTOASSEMBLY MES · Menú glossy basado en la segunda referencia de Edith */
+:root{--gloss-pink:#e81798;--gloss-pink2:#f65ab5;--gloss-teal:#08afb3;--gloss-ink:#20264b;--gloss-lilac:#f7e9f5}
+.layout{background:#fff8fd}
+.sidebar{width:318px;flex:0 0 318px;min-height:100vh;height:100vh;max-height:none;overflow-y:auto;overflow-x:hidden;position:sticky;top:0;padding:16px 15px 22px!important;color:var(--gloss-ink)!important;border-right:1px solid #f4d8ed!important;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,247,253,.94)),url('../img/fondos/menu-glossy-autoassembly.png') center bottom/cover no-repeat!important;box-shadow:8px 0 28px rgba(190,53,145,.09)!important}
+.brand{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;flex-direction:column!important;gap:4px!important;padding:8px 4px 17px!important;margin:0 0 12px!important;border:0!important;color:var(--gloss-pink)!important}
+.brand-car{display:block!important;width:132px!important;height:74px!important;color:#f36ba9!important;filter:drop-shadow(0 5px 8px #e95aa455)}
+.brand-car svg{width:100%;height:100%}
+.brand strong{font-family:'DM Sans',sans-serif!important;font-size:22px!important;line-height:1.05!important;letter-spacing:-.7px!important;color:#bf278d!important;margin:0!important}
+.brand strong em{color:var(--gloss-teal)!important;font-style:normal!important}
+.brand small{font-size:7px!important;letter-spacing:1.3px!important;color:#cda6c7!important;margin-top:5px!important}
+.sidebar-user{display:none!important}
+.sidebar nav{display:flex;flex-direction:column;gap:0}
+.nav-link{display:flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;margin:8px 2px 12px!important;padding:11px 16px!important;border:0!important;border-radius:15px!important;background:linear-gradient(105deg,#f32aa0,#d91491)!important;color:white!important;font-size:13px!important;font-weight:800!important;box-shadow:0 8px 18px rgba(218,25,145,.25),inset 0 1px 1px #ffffff9c!important}
+.nav-link .nav-icon{color:white!important;font-size:18px!important}
+.nav-heading{padding:10px 5px 12px!important;text-align:center!important;color:#c77db5!important;font-size:10px!important;letter-spacing:2px!important;font-weight:900!important}
+.module-accordion-list{display:flex!important;flex-direction:column!important;gap:10px!important}
+.module-accordion{position:relative!important;overflow:hidden!important;border:1px solid #f0d8ed!important;border-left:4px solid var(--gloss-pink)!important;border-radius:15px!important;background:linear-gradient(110deg,#fff 0%,#fff 72%,#f1ffff 100%)!important;box-shadow:0 5px 13px rgba(94,47,99,.09)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.module-accordion:nth-child(3n+2){border-left-color:#b43ab0!important}.module-accordion:nth-child(3n){border-left-color:var(--gloss-teal)!important}
+.module-accordion:hover{transform:translateY(-2px)!important;box-shadow:0 9px 19px rgba(94,47,99,.14)!important}
+.module-accordion.is-open{border-color:#e9a9d8!important;border-left-color:var(--gloss-teal)!important;box-shadow:0 8px 19px rgba(203,50,154,.15)!important}
+.module-accordion-trigger{display:grid!important;grid-template-columns:58px minmax(0,1fr) 34px!important;align-items:center!important;gap:11px!important;min-height:69px!important;padding:8px 9px!important;background:transparent!important;color:var(--gloss-ink)!important}
+.module-accordion-trigger img{width:56px!important;height:48px!important;object-fit:cover!important;border-radius:9px!important;border:1px solid #f3d4e9!important;box-shadow:0 3px 8px #69466a20!important}
+.module-accordion-name{gap:4px!important}
+.module-accordion-name small{display:inline-flex!important;align-self:flex-start!important;padding:3px 8px!important;border-radius:20px!important;background:linear-gradient(100deg,#ed269e,#c928a4)!important;color:#fff!important;font-size:8px!important;letter-spacing:.8px!important;font-weight:900!important}
+.module-accordion-name b{font-size:11px!important;line-height:1.2!important;color:#22274e!important;font-weight:800!important}
+.module-chevron{display:grid!important;place-items:center!important;width:29px!important;height:29px!important;border-radius:50%!important;background:linear-gradient(145deg,#11c2c2,#078d9f)!important;color:#fff!important;font-size:18px!important;font-weight:900!important;box-shadow:0 3px 8px #0a9fa044!important}
+.module-accordion.is-open .module-chevron{transform:rotate(180deg)!important}
+.module-submenu{margin:0 12px 12px 24px!important;padding:5px 0 4px 12px!important;border-left:2px solid #e99acb!important;gap:6px!important}
+.module-submenu a{min-height:34px!important;border:1px solid #f1ddec!important;border-radius:9px!important;background:#fff!important;color:#725b7b!important;font-size:10px!important;font-weight:700!important}
+.module-submenu a span{color:var(--gloss-teal)!important}
+.module-submenu a:hover,.module-submenu a.current{background:linear-gradient(100deg,#fff0f8,#eaffff)!important;border-color:#e6b5d9!important;color:#b72a91!important}
+.gestion-accordion{border-left-color:var(--gloss-teal)!important}
+.gestion-accordion-icon{display:grid!important;place-items:center!important;width:46px!important;height:42px!important;border-radius:10px!important;background:#e7fbfa!important;color:#079da5!important;font-size:22px!important}
+.gestion-accordion-trigger{grid-template-columns:58px minmax(0,1fr) 34px!important}
+.gestion-accordion .module-accordion-name small{background:linear-gradient(100deg,#12bcbc,#138da9)!important}
+.sidebar .gestion-accordion-list{margin-bottom:16px!important}
+.main{min-width:0}
+@media(max-width:760px){
+ .layout{display:block!important;background:#fff8fd!important}
+ .sidebar{position:relative!important;top:auto!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;padding:12px 14px 24px!important;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,248,253,.96)),url('../img/fondos/menu-glossy-autoassembly.png') center bottom/100% auto no-repeat!important}
+ .brand{padding:5px 4px 12px!important;margin-bottom:8px!important}
+ .brand-car{width:124px!important;height:69px!important}
+ .brand strong{font-size:20px!important}
+ .nav-link{min-height:46px!important;margin:8px 2px 9px!important}
+ .nav-heading{padding:7px 4px 10px!important;font-size:9px!important}
+ .module-accordion-list{display:flex!important;grid-template-columns:none!important;gap:9px!important}
+ .module-accordion-trigger{grid-template-columns:58px minmax(0,1fr) 34px!important;min-height:66px!important;padding:7px 9px!important}
+ .module-accordion-trigger img{width:55px!important;height:46px!important}
+ .module-accordion-name b{font-size:11px!important}
+ .module-submenu{margin-left:22px!important}
+ .main{padding:12px!important}
+}
+@media(min-width:761px) and (max-width:1100px){.sidebar{width:290px;flex-basis:290px}}
+
+
+/* AJUSTE SOLICITADO: solo tarjetas y opciones del menú de módulos.
+   No modifica el fondo global, el fondo del sidebar ni otras pantallas. */
+.sidebar .module-accordion,
+.sidebar .module-accordion.is-open {
+  background: #ffffff !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  border: 1px solid #efd2e7 !important;
+  border-left: 4px solid var(--gloss-pink) !important;
+  box-shadow: 0 6px 16px rgba(85, 45, 83, .12) !important;
+}
+.sidebar .module-accordion:nth-child(3n+2) { border-left-color: #b43ab0 !important; }
+.sidebar .module-accordion:nth-child(3n) { border-left-color: var(--gloss-teal) !important; }
+.sidebar .module-accordion-trigger,
+.sidebar .module-accordion.is-open .module-accordion-trigger {
+  background: #ffffff !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+.sidebar .module-accordion-name,
+.sidebar .module-accordion-name small,
+.sidebar .module-accordion-name b {
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+.sidebar .module-accordion-name b {
+  color: #292342 !important;
+  font-weight: 800 !important;
+}
+.sidebar .module-accordion-name small {
+  color: #ffffff !important;
+  background: linear-gradient(100deg, #ed269e, #c928a4) !important;
+}
+.sidebar .module-submenu,
+.sidebar .module-accordion.is-open .module-submenu {
+  background: #ffffff !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  border-left: 2px solid #e99acb !important;
+  border-radius: 0 0 10px 10px !important;
+}
+.sidebar .module-submenu a,
+.sidebar .module-submenu a:visited {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #594365 !important;
+  opacity: 1 !important;
+  border: 1px solid #ead5e5 !important;
+  box-shadow: 0 2px 5px rgba(68, 43, 75, .05) !important;
+}
+.sidebar .module-submenu a span { color: #079da5 !important; opacity: 1 !important; }
+.sidebar .module-submenu a:hover,
+.sidebar .module-submenu a.current {
+  background: #fff0f8 !important;
+  color: #a91f7f !important;
+  border-color: #e5a9d2 !important;
+}
+.sidebar .module-chevron {
+  opacity: 1 !important;
+  color: #ffffff !important;
+}
+.sidebar .module-accordion-trigger img {
+  opacity: 1 !important;
+  background: #ffffff !important;
+}
+@media (max-width: 760px) {
+  .sidebar .module-accordion,
+  .sidebar .module-accordion.is-open,
+  .sidebar .module-accordion-trigger,
+  .sidebar .module-submenu,
+  .sidebar .module-submenu a {
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+  }
+}
+
+
+/* FONDO DECORATIVO OPACO PARA LA BARRA LATERAL (solo sidebar).
+   La imagen contiene sus propios colores y no usa transparencias.
+   Las tarjetas y submenús permanecen blancos y legibles. */
+.sidebar,
+body:not(.login-page) .sidebar {
+  background-color: #fff4fb !important;
+  background-image: url("../img/fondos/menu-glossy-autoassembly.png") !important;
+  background-position: center top !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@media (max-width: 760px) {
+  .sidebar,
+  body:not(.login-page) .sidebar {
+    background-color: #fff4fb !important;
+    background-image: url("../img/fondos/menu-glossy-autoassembly.png") !important;
+    background-position: center top !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

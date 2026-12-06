@@ -1,0 +1,98 @@
+/* Paleta de colores visible para todas las tablas de AutoAssembly MES */
+:root {
+  --tabla-morado: #7138b8;
+  --tabla-rosa: #ed58ae;
+  --tabla-turquesa: #20bfc1;
+  --tabla-texto: #263052;
+}
+.main .table-wrap,
+.main .report-table-wrap,
+.main .technical-table-panel,
+.main .report-results-panel {
+  background: #fff !important;
+  border: 1px solid #dfc7f4 !important;
+  border-radius: 17px !important;
+  box-shadow: 0 8px 24px rgba(105, 61, 153, .13) !important;
+}
+.main .table-wrap table,
+.main .report-table-wrap table,
+.main .technical-table-panel table,
+.main .report-results-panel table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: #fff !important;
+  color: var(--tabla-texto) !important;
+}
+.main .table-wrap table thead th,
+.main .report-table-wrap table thead th,
+.main .technical-table-panel table thead th,
+.main .report-results-panel table thead th {
+  background: linear-gradient(120deg, #8546c7, #b34ac2) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(255,255,255,.28) !important;
+  padding: 15px 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: .45px !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+.main .table-wrap table thead th:nth-child(3n+2),
+.main .report-table-wrap table thead th:nth-child(3n+2),
+.main .technical-table-panel table thead th:nth-child(3n+2),
+.main .report-results-panel table thead th:nth-child(3n+2) {
+  background: linear-gradient(120deg, #19b9bb, #36c9c2) !important;
+  color: #073e4a !important;
+}
+.main .table-wrap table thead th:first-child,
+.main .report-table-wrap table thead th:first-child { border-radius: 12px 0 0 0 !important; }
+.main .table-wrap table thead th:last-child,
+.main .report-table-wrap table thead th:last-child { border-radius: 0 12px 0 0 !important; }
+.main .table-wrap table tbody td,
+.main .report-table-wrap table tbody td,
+.main .technical-table-panel table tbody td,
+.main .report-results-panel table tbody td {
+  padding: 13px !important;
+  color: #303653 !important;
+  border-bottom: 1px solid #eadcf5 !important;
+  border-right: 1px solid #f0e7f7 !important;
+  background: #fff !important;
+}
+.main .table-wrap table tbody tr:nth-child(odd) td,
+.main .report-table-wrap table tbody tr:nth-child(odd) td,
+.main .technical-table-panel table tbody tr:nth-child(odd) td,
+.main .report-results-panel table tbody tr:nth-child(odd) td { background: #f6edff !important; }
+.main .table-wrap table tbody tr:nth-child(even) td,
+.main .report-table-wrap table tbody tr:nth-child(even) td,
+.main .technical-table-panel table tbody tr:nth-child(even) td,
+.main .report-results-panel table tbody tr:nth-child(even) td { background: #e8fafa !important; }
+.main .table-wrap table tbody tr:hover td,
+.main .report-table-wrap table tbody tr:hover td,
+.main .technical-table-panel table tbody tr:hover td,
+.main .report-results-panel table tbody tr:hover td {
+  background: #ffe3f3 !important;
+  color: #702b87 !important;
+}
+.main .status-chip,
+.main .status {
+  display: inline-block !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  background: #d9f7ed !important;
+  color: #087b61 !important;
+  border: 1px solid #a8e8d4 !important;
+  font-weight: 800 !important;
+}
+.main .table-source-chip,
+.main .result-count {
+  background: #f4e8ff !important;
+  color: #7138b8 !important;
+  border: 1px solid #ddc3f6 !important;
+  border-radius: 999px !important;
+}
+@media (max-width: 760px) {
+  .main .table-wrap, .main .report-table-wrap { overflow-x: auto !important; }
+  .main .table-wrap table th, .main .table-wrap table td,
+  .main .report-table-wrap table th, .main .report-table-wrap table td { padding: 10px !important; }
+}

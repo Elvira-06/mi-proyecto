@@ -1,0 +1,62 @@
+/* Reportes PDF: color intenso SOLO en la tarjeta principal.
+   No se modifica el fondo general, la barra superior ni los fondos de otros módulos. */
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden!important;
+  background:linear-gradient(125deg,#321078 0%,#5520b8 34%,#176fc7 70%,#087f91 100%)!important;
+  border:2px solid #a86bfa!important;
+  border-radius:24px!important;
+  box-shadow:0 18px 42px rgba(47,20,112,.34),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  padding:24px!important;
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel:before{
+  content:"";position:absolute;z-index:-1;width:310px;height:310px;right:-100px;top:-170px;
+  border-radius:50%;background:linear-gradient(135deg,rgba(255,65,181,.72),rgba(42,210,232,.25));
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel:after{
+  content:"";position:absolute;z-index:-1;width:230px;height:230px;left:38%;bottom:-180px;
+  border-radius:50%;background:rgba(255,255,255,.12);filter:blur(2px);
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel h2{
+  color:#fff!important;font-size:clamp(20px,2vw,27px)!important;font-weight:900!important;
+  text-shadow:0 2px 10px rgba(16,10,65,.28)!important;
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel p{
+  color:#e9eaff!important;font-weight:600!important;
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel > div:first-child > div:first-child{
+  background:linear-gradient(145deg,#ff4ab3,#d82cdb 52%,#7b5cff)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;
+  box-shadow:0 8px 22px rgba(12,5,55,.3)!important;
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel .btn-primary{
+  background:linear-gradient(105deg,#ff168f,#d52bd8 52%,#7045ff)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;
+  box-shadow:0 8px 18px rgba(20,5,72,.3)!important;
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel .btn-secondary,
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel .btn-soft{
+  background:linear-gradient(105deg,#b9fff5,#8fe5ff)!important;
+  color:#075477!important;border:1px solid #d6ffff!important;font-weight:900!important;
+  box-shadow:0 7px 16px rgba(7,30,90,.2)!important;
+}
+body[data-page="/gestion-control/reportes-pdf"] .main > .panel .btn:hover{
+  filter:brightness(1.1);transform:translateY(-2px)
+}
+@media(max-width:760px){
+  body[data-page="/gestion-control/reportes-pdf"] .main > .panel{padding:18px!important}
+}
+
+/* Tarjetas del listado de Reportes PDF: un color propio para cada uno de los 10 reportes (sin repetir).
+   Solo cambia el color de las tarjetas; no toca textos, botones, imágenes ni otras secciones. */
+.reports-grid .reports-card:nth-child(1){background:linear-gradient(130deg,#f7d4ff 0%,#e79cff 100%)!important;border-color:#c935e8!important}
+.reports-grid .reports-card:nth-child(2){background:linear-gradient(130deg,#c9fbf5 0%,#6fe3d6 100%)!important;border-color:#12b8a6!important}
+.reports-grid .reports-card:nth-child(3){background:linear-gradient(130deg,#d3e9ff 0%,#8cc4ff 100%)!important;border-color:#2f8ae6!important}
+.reports-grid .reports-card:nth-child(4){background:linear-gradient(130deg,#ffe9bd 0%,#ffbf5e 100%)!important;border-color:#f59e0b!important}
+.reports-grid .reports-card:nth-child(5){background:linear-gradient(130deg,#d0f6df 0%,#7fe0a8 100%)!important;border-color:#2fb36f!important}
+.reports-grid .reports-card:nth-child(6){background:linear-gradient(130deg,#ffdcd2 0%,#ff9f8a 100%)!important;border-color:#f0654a!important}
+.reports-grid .reports-card:nth-child(7){background:linear-gradient(130deg,#e6d9ff 0%,#b79cff 100%)!important;border-color:#7c4fe0!important}
+.reports-grid .reports-card:nth-child(8){background:linear-gradient(130deg,#c9f3fb 0%,#69d6ee 100%)!important;border-color:#06b6d4!important}
+.reports-grid .reports-card:nth-child(9){background:linear-gradient(130deg,#ffd6e4 0%,#ff8fb4 100%)!important;border-color:#e0528b!important}
+.reports-grid .reports-card:nth-child(10){background:linear-gradient(130deg,#dadeff 0%,#9aa4ff 100%)!important;border-color:#4f46e5!important}

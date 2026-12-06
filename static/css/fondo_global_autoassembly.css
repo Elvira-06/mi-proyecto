@@ -1,0 +1,45 @@
+
+/* AutoAssembly MES: imagen de fábrica visible, sin transparencia ni velo blanco */
+html, body {
+  min-height: 100%;
+}
+body:not(.login-page) {
+  background-image: url("../img/fondos/autoassembly-planta-fondo.jpg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-color: #f7f2ff !important;
+}
+body:not(.login-page) .layout {
+  background: transparent !important;
+  min-height: 100vh;
+}
+body:not(.login-page) .sidebar {
+  background: rgba(255,255,255,.96) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body:not(.login-page) .main,
+body:not(.login-page) .content,
+body:not(.login-page) .page-content {
+  background: transparent !important;
+  background-image: none !important;
+}
+body:not(.login-page) .topbar {
+  background: rgba(255,255,255,.94) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 18px 18px;
+}
+@media (max-width: 700px) {
+  body:not(.login-page) {
+    background-attachment: scroll !important;
+    background-position: center center !important;
+  }
+}
+@media print {
+  body:not(.login-page) {
+    background: white !important;
+  }
+}

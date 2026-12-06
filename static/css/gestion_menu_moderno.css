@@ -1,0 +1,237 @@
+
+/* AUTOASSEMBLY MES · Gestión 01–04: tarjetas premium rosa/morado/turquesa.
+   Solo afecta al bloque Gestión y Control; conserva rutas, enlaces y acordeones. */
+:root{
+  --gm-pink:#ed269e;
+  --gm-purple:#a52bc0;
+  --gm-teal:#08aeb4;
+  --gm-ink:#20264b;
+}
+.sidebar .gestion-accordion-list{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  margin:8px 0 18px!important;
+}
+.sidebar .gestion-accordion{
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-left:4px solid var(--gm-pink)!important;
+  border-radius:17px!important;
+  background:linear-gradient(112deg,#fff 0%,#fff 72%,#f0ffff 100%)!important;
+  box-shadow:0 7px 18px rgba(48,37,75,.15),0 2px 5px rgba(233,38,158,.08)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.sidebar .gestion-accordion:nth-child(2){border-left-color:var(--gm-purple)!important}
+.sidebar .gestion-accordion:nth-child(3){border-left-color:#d82d9d!important}
+.sidebar .gestion-accordion:nth-child(4){border-left-color:var(--gm-teal)!important}
+.sidebar .gestion-accordion:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 11px 23px rgba(48,37,75,.18)!important;
+}
+.sidebar .gestion-accordion.is-open{
+  border-color:#e8a6d5!important;
+  box-shadow:0 9px 22px rgba(203,43,154,.18)!important;
+}
+.sidebar .gestion-accordion-trigger{
+  display:grid!important;
+  grid-template-columns:52px minmax(0,1fr) 38px!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:78px!important;
+  padding:10px 10px!important;
+  background:transparent!important;
+  color:var(--gm-ink)!important;
+  text-align:left!important;
+}
+.sidebar .gestion-accordion-icon{
+  display:grid!important;
+  place-items:center!important;
+  width:48px!important;
+  height:48px!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#e8ffff,#d7f6f5)!important;
+  border:1px solid #fff!important;
+  color:#079da5!important;
+  font-size:23px!important;
+  font-weight:800!important;
+  box-shadow:0 5px 13px rgba(14,132,145,.16)!important;
+}
+.sidebar .gestion-accordion .module-accordion-name{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:5px!important;
+  min-width:0!important;
+}
+.sidebar .gestion-accordion .module-accordion-name small{
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:4px 9px!important;
+  border-radius:20px!important;
+  background:linear-gradient(100deg,var(--gm-pink),var(--gm-purple))!important;
+  color:#fff!important;
+  font-size:8px!important;
+  line-height:1!important;
+  letter-spacing:.65px!important;
+  font-weight:900!important;
+}
+.sidebar .gestion-accordion .module-accordion-name b{
+  color:var(--gm-ink)!important;
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  white-space:normal!important;
+}
+.sidebar .gestion-accordion .module-chevron{
+  display:grid!important;
+  place-items:center!important;
+  width:32px!important;
+  height:32px!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#12c4c4,#078d9f)!important;
+  color:#fff!important;
+  font-size:19px!important;
+  box-shadow:0 5px 12px rgba(8,159,170,.25)!important;
+  transition:transform .2s ease!important;
+}
+.sidebar .gestion-accordion.is-open .module-chevron{transform:rotate(180deg)!important}
+.sidebar .gestion-accordion .module-submenu{
+  margin:0 11px 11px 20px!important;
+  padding:7px 0 3px 11px!important;
+  border-left:2px solid #e9a3d4!important;
+  background:transparent!important;
+}
+.sidebar .gestion-accordion .module-submenu a{
+  min-height:35px!important;
+  margin:4px 0!important;
+  padding:7px 10px!important;
+  border:1px solid #f0d8eb!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#594365!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  box-shadow:0 2px 6px rgba(68,43,75,.05)!important;
+}
+.sidebar .gestion-accordion .module-submenu a span{color:var(--gm-teal)!important}
+.sidebar .gestion-accordion .module-submenu a:hover,
+.sidebar .gestion-accordion .module-submenu a.current{
+  background:linear-gradient(100deg,#fff0f8,#eaffff)!important;
+  border-color:#e5a9d2!important;
+  color:#a91f7f!important;
+}
+@media(max-width:760px){
+  .sidebar .gestion-accordion-list{gap:10px!important}
+  .sidebar .gestion-accordion-trigger{min-height:74px!important;grid-template-columns:50px minmax(0,1fr) 36px!important}
+  .sidebar .gestion-accordion-icon{width:46px!important;height:46px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .sidebar .gestion-accordion,.sidebar .gestion-accordion .module-chevron{transition:none!important}
+}
+
+
+/* CORRECCIÓN GLOBAL: misma apariencia de la barra lateral en Inicio y
+   en todas las pantallas internas. No depende de la página activa ni del clic. */
+body:has(.aa-dashboard) .sidebar,
+body:not(:has(.aa-dashboard)) .sidebar{
+  background:linear-gradient(180deg,#d91a9a 0%,#a51a91 48%,#65136f 100%)!important;
+  background-image:linear-gradient(180deg,#d91a9a 0%,#a51a91 48%,#65136f 100%)!important;
+  color:#fff!important;
+  border-right:0!important;
+  box-shadow:8px 0 28px rgba(112,18,105,.18)!important;
+}
+body:has(.aa-dashboard) .sidebar .brand,
+body:not(:has(.aa-dashboard)) .sidebar .brand{
+  color:#fff!important;border-bottom-color:#ffffff30!important;
+}
+body:has(.aa-dashboard) .sidebar .brand strong,
+body:not(:has(.aa-dashboard)) .sidebar .brand strong{color:#fff!important}
+body:has(.aa-dashboard) .sidebar .brand strong em,
+body:not(:has(.aa-dashboard)) .sidebar .brand strong em{color:#ffd0ed!important}
+body:has(.aa-dashboard) .sidebar .brand small,
+body:not(:has(.aa-dashboard)) .sidebar .brand small{color:#ffe0f2!important}
+body:has(.aa-dashboard) .sidebar .brand-car,
+body:not(:has(.aa-dashboard)) .sidebar .brand-car{color:#ffb1dc!important}
+body:has(.aa-dashboard) .sidebar .nav-heading,
+body:not(:has(.aa-dashboard)) .sidebar .nav-heading{color:#ffd2eb!important}
+body:has(.aa-dashboard) .sidebar .nav-link,
+body:not(:has(.aa-dashboard)) .sidebar .nav-link{
+  color:#fff!important;
+  background:linear-gradient(105deg,#f32aa0,#d91491)!important;
+  border:1px solid #ffffff30!important;
+  box-shadow:0 7px 17px rgba(65,8,68,.2)!important;
+}
+body:has(.aa-dashboard) .sidebar .nav-link .nav-icon,
+body:not(:has(.aa-dashboard)) .sidebar .nav-link .nav-icon{color:#fff!important}
+body:has(.aa-dashboard) .sidebar .nav-link:hover,
+body:has(.aa-dashboard) .sidebar .nav-link.active,
+body:not(:has(.aa-dashboard)) .sidebar .nav-link:hover,
+body:not(:has(.aa-dashboard)) .sidebar .nav-link.active{
+  color:#fff!important;
+  background:linear-gradient(105deg,#f32aa0,#d91491)!important;
+  border-color:#ffffff55!important;
+  box-shadow:0 8px 20px rgba(65,8,68,.26)!important;
+}
+body:has(.aa-dashboard) .sidebar .module-accordion,
+body:not(:has(.aa-dashboard)) .sidebar .module-accordion{
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #f0d8ed!important;
+  border-left:4px solid #ed269e!important;
+  box-shadow:0 5px 13px rgba(36,10,52,.14)!important;
+}
+body:has(.aa-dashboard) .sidebar .module-accordion-trigger,
+body:not(:has(.aa-dashboard)) .sidebar .module-accordion-trigger{
+  background:#fff!important;color:#20264b!important;
+}
+body:has(.aa-dashboard) .sidebar .module-accordion-name b,
+body:not(:has(.aa-dashboard)) .sidebar .module-accordion-name b{color:#292342!important}
+body:has(.aa-dashboard) .sidebar .module-accordion-name small,
+body:not(:has(.aa-dashboard)) .sidebar .module-accordion-name small{
+  color:#fff!important;background:linear-gradient(100deg,#ed269e,#c928a4)!important;
+}
+body:has(.aa-dashboard) .sidebar .module-chevron,
+body:not(:has(.aa-dashboard)) .sidebar .module-chevron{
+  color:#fff!important;background:linear-gradient(145deg,#11c2c2,#078d9f)!important;
+}
+body:has(.aa-dashboard) .sidebar .module-submenu,
+body:not(:has(.aa-dashboard)) .sidebar .module-submenu{
+  background:#fff!important;background-image:none!important;
+}
+body:has(.aa-dashboard) .sidebar .module-submenu a,
+body:not(:has(.aa-dashboard)) .sidebar .module-submenu a{
+  color:#594365!important;background:#fff!important;border:1px solid #ead5e5!important;
+}
+body:has(.aa-dashboard) .sidebar .module-submenu a:hover,
+body:has(.aa-dashboard) .sidebar .module-submenu a.current,
+body:not(:has(.aa-dashboard)) .sidebar .module-submenu a:hover,
+body:not(:has(.aa-dashboard)) .sidebar .module-submenu a.current{
+  color:#a91f7f!important;background:#fff0f8!important;border-color:#e5a9d2!important;
+}
+body:has(.aa-dashboard) .sidebar .sidebar-foot,
+body:not(:has(.aa-dashboard)) .sidebar .sidebar-foot{
+  color:#fff!important;border-top-color:#ffffff35!important;
+}
+body:has(.aa-dashboard) .sidebar .sidebar-foot small,
+body:not(:has(.aa-dashboard)) .sidebar .sidebar-foot small{color:#ffe0f2!important}
+
+/* Las cuatro tarjetas de Gestión mantienen el mismo acabado aunque estén cerradas,
+   abiertas o se navegue a otra pantalla. */
+body:has(.aa-dashboard) .sidebar .gestion-accordion,
+body:not(:has(.aa-dashboard)) .sidebar .gestion-accordion{
+  background:linear-gradient(112deg,#fff 0%,#fff 72%,#f0ffff 100%)!important;
+}
+body:has(.aa-dashboard) .sidebar .gestion-accordion-trigger,
+body:not(:has(.aa-dashboard)) .sidebar .gestion-accordion-trigger{
+  background:transparent!important;color:#20264b!important;
+}
+body:has(.aa-dashboard) .sidebar .gestion-accordion .module-accordion-name b,
+body:not(:has(.aa-dashboard)) .sidebar .gestion-accordion .module-accordion-name b{color:#20264b!important}
+body:has(.aa-dashboard) .sidebar .gestion-accordion .module-accordion-name small,
+body:not(:has(.aa-dashboard)) .sidebar .gestion-accordion .module-accordion-name small{
+  background:linear-gradient(100deg,#ed269e,#a52bc0)!important;color:#fff!important;
+}

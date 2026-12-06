@@ -1,0 +1,3 @@
+Fondos fotográficos AutoAssembly MES (V6)
+
+Se agregaron seis imágenes locales optimizadas en formato WebP: producción, almacén, mantenimiento, calidad, analítica y logística. Las páginas de los 20 módulos y 10 reportes reciben un fondo temático según su sección. Se aplica una capa clara sobre la fotografía para conservar contraste y lectura de formularios, tablas y tarjetas. Las imágenes se sirven desde static y funcionan sin conexión a Internet.
