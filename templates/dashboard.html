@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Panel principal | AutoAssembly MES{% endblock %}
+{% block content %}
+<div class="aa-dashboard">
+  <section class="aa-hero">
+    <div class="aa-hero-copy">
+      <span class="aa-script">¡Bienvenida a</span>
+      <h1>AutoAssembly <em>MES!</em></h1>
+      <p>Controla tus operaciones, supervisa el rendimiento y mantén toda tu información en un solo lugar.</p>
+      <a class="aa-hero-btn" href="{{ url_for('core01.inicio') }}">✦ &nbsp; Explorar módulos <b>→</b></a>
+    </div>
+    <div class="aa-hero-photo" role="img" aria-label="Línea de ensamblaje automotriz"></div>
+    <div class="aa-hero-note">Juntas<br>hacemos que<br>la producción<br>brille ✨ <span>♡</span></div>
+    <span class="aa-heart aa-heart-one">♡</span><span class="aa-heart aa-heart-two">✧</span>
+  </section>
+
+  <section class="aa-stat-grid" aria-label="Resumen del sistema">
+    <a class="aa-stat stat-pink" href="{{ url_for('core01.inicio') }}"><span class="aa-stat-icon">▦</span><div><strong>{{ resumen.total_modulos }}</strong><b>Módulos disponibles</b><small>Ver módulos　→</small></div></a>
+    <a class="aa-stat stat-violet" href="{{ url_for('reportes.listado_reportes') }}"><span class="aa-stat-icon">▤</span><div><strong>{{ resumen.total_reportes }}</strong><b>Reportes disponibles</b><small>Ver reportes　→</small></div></a>
+    <a class="aa-stat stat-teal" href="{{ url_for('core01.auditoria') }}"><span class="aa-stat-icon">✓</span><div><strong class="aa-operational">{{ 'Operativo' if resumen.operativo else 'Mantenimiento' }}</strong><b>Estado general del sistema</b><small>● En línea</small></div></a>
+    <a class="aa-stat stat-rose" href="{{ url_for('core01.usuarios') }}"><span class="aa-stat-icon">♟</span><div><strong>{{ resumen.usuarios }}</strong><b>Usuarios registrados</b><small>Gestionar usuarios　→</small></div></a>
+  </section>
+
+  <section class="aa-main-grid">
+    <article class="aa-panel aa-performance">
+      <header class="aa-performance-head">
+        <div class="aa-performance-title">
+          <span class="aa-performance-icon">⌁</span>
+          <div><h2>Rendimiento operativo</h2><p>Indicadores generales de tu planta</p></div>
+        </div>
+        <span class="aa-period-pill"><i></i> Resumen de actividad</span>
+      </header>
+      <div class="aa-performance-body">
+        <section class="aa-efficiency-card" aria-label="Eficiencia de módulos">
+          <div class="aa-section-kicker">ÍNDICE DE ACTIVIDAD</div>
+          {% set pct = (resumen.modulos_con_datos / resumen.total_modulos * 100)|round|int if resumen.total_modulos else 0 %}
+          <div class="aa-donut" style="--pct:{{ pct }}%"><div><strong>{{ pct }}<small>%</small></strong><span>Eficiencia</span></div></div>
+          <div class="aa-efficiency-caption"><span class="aa-status-dot"></span>{{ 'Buen nivel de actividad' if pct >= 70 else 'Actividad por fortalecer' }}</div>
+          <div class="aa-legend">
+            <span><i class="l-pink"></i><label>Con registros</label><b>{{ resumen.modulos_con_datos }}</b></span>
+            <span><i class="l-purple"></i><label>Sin registros</label><b>{{ resumen.modulos_sin_datos }}</b></span>
+            <span><i class="l-teal"></i><label>Total de módulos</label><b>{{ resumen.total_modulos }}</b></span>
+          </div>
+        </section>
+        <section class="aa-activity-card">
+          <div class="aa-activity-heading"><div><span class="aa-section-kicker">SEGUIMIENTO</span><h3>Actividad reciente</h3><p>Registros por día · últimos 7 días</p></div><span class="aa-trend-icon">↗</span></div>
+          <div class="aa-bars">
+            {% set maximo = resumen.actividad_dias|map(attribute='total')|max if resumen.actividad_dias else 0 %}
+            {% for dia in resumen.actividad_dias %}<div class="aa-bar-col"><b>{{ dia.total }}</b><i style="height:{{ (dia.total / maximo * 100) if maximo else 4 }}%"></i><small>{{ dia.label }}</small></div>{% else %}<div class="aa-chart-empty">Aún no hay actividad registrada para mostrar.</div>{% endfor %}
+          </div>
+          <div class="aa-chart-foot"><span><i></i> Actividad registrada</span><b>{{ resumen.actividad_dias|sum(attribute='total') if resumen.actividad_dias else 0 }} <small>registros</small></b></div>
+        </section>
+      </div>
+    </article>
+    <div class="aa-side-stack">
+      <article class="aa-panel aa-alerts"><header class="aa-panel-head"><h2>♟ &nbsp; Alertas y notificaciones</h2><a href="{{ url_for('core01.auditoria') }}">Ver todas →</a></header>
+        {% for alerta in resumen.alertas %}<a class="aa-alert-row" href="{{ alerta.url }}"><span class="aa-alert-symbol {{ alerta.nivel }}">{% if alerta.nivel == 'danger' %}⚠{% else %}✓{% endif %}</span><span><b>{{ alerta.tipo }}</b><small>{{ alerta.mensaje }}</small></span><strong>{{ alerta.cantidad }}</strong></a>{% else %}<div class="aa-empty"><span>✓</span><b>Todo está en orden</b><small>No hay alertas operativas activas.</small></div>{% endfor %}
+      </article>
+      <article class="aa-panel aa-recent"><header class="aa-panel-head"><h2>◷ &nbsp; Actividades recientes</h2><a href="{{ url_for('core01.auditoria') }}">Ver historial →</a></header>
+        {% for evento in resumen.actividad[:4] %}<div class="aa-recent-row"><span>✦</span><div><b>{{ evento.accion }}</b><small>{{ evento.detalle or evento.entidad }}</small></div><time>{{ evento.fecha }}</time></div>{% else %}<div class="aa-empty"><small>Aún no hay actividad registrada.</small></div>{% endfor %}
+      </article>
+    </div>
+  </section>
+
+  <section class="aa-bottom-stats">
+    <div class="aa-mini-card mini-orange"><span>🏭</span><div><small>Unidades planificadas</small><b>{{ resumen.produccion.planificada|int }}</b></div></div>
+    <div class="aa-mini-card mini-teal"><span>✓</span><div><small>Unidades producidas</small><b>{{ resumen.produccion.producida|int }}</b></div></div>
+    <div class="aa-mini-card mini-purple"><span>◷</span><div><small>Unidades pendientes</small><b>{{ resumen.produccion.pendiente|int }}</b></div></div>
+    <div class="aa-mini-card mini-pink"><span>▥</span><div><small>Avance de producción</small><b>{{ resumen.produccion.avance }}%</b></div></div>
+  </section>
+</div>
+{% endblock %}

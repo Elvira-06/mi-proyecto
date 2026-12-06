@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reportes PDF | Gestión y Control | AutoAssembly MES{% endblock %}
+{% block content %}
+<div class="reports-hub">
+  <div class="reports-breadcrumb"><span>⌂</span><b>GESTIÓN Y CONTROL</b><i>/</i><strong>DOCUMENTACIÓN</strong></div>
+  <section class="reports-hero">
+    <div class="reports-hero-copy"><span class="reports-kicker">CENTRO DE INTELIGENCIA · AUTOASSEMBLY MES</span><h1>Reportes PDF</h1><p>Consulta reportes de operación, inventario, calidad, finanzas y trazabilidad. Revisa los datos y genera documentos PDF listos para imprimir.</p><div class="reports-hero-tags"><span>✦ Información centralizada</span><span>✓ Exportación PDF</span></div></div>
+    <div class="reports-hero-photo"><img src="{{ url_for('static', filename='img/fabrica-banner.jpg') }}" alt="Línea de producción industrial AutoAssembly"><span class="reports-available">▥ &nbsp; {{ reportes|length }} REPORTES DISPONIBLES</span></div>
+  </section>
+  <section class="reports-stats" aria-label="Resumen de reportes">
+    <article class="reports-stat"><span class="reports-stat-icon pink">▤</span><div><strong>{{ reportes|length }}</strong><small>REPORTES ESPECIALIZADOS</small></div><b class="stat-arrow">›</b></article>
+    <article class="reports-stat"><span class="reports-stat-icon violet">▦</span><div><strong>20</strong><small>MÓDULOS DE INFORMACIÓN</small></div><b class="stat-arrow">›</b></article>
+    <article class="reports-stat"><span class="reports-stat-icon teal">PDF</span><div><strong>PDF</strong><small>FORMATO DE EXPORTACIÓN</small></div><b class="stat-arrow">›</b></article>
+  </section>
+  <section class="reports-grid">
+  {% for n,cfg in reportes.items() %}
+    <article class="reports-card reports-card-{{ (n-1)%4 }}"><div class="reports-card-content">
+      <div class="reports-card-label"><span class="reports-mini-icon">{% if n in [3,8] %}▦{% elif n in [6,9] %}＄{% elif n in [4,5] %}✓{% elif n in [7,10] %}⌁{% else %}▤{% endif %}</span><span>REPORTE {{ "%02d"|format(n) }}</span></div>
+      <h2>{{ cfg.titulo }}</h2><p>{{ cfg.descripcion }}</p><div class="reports-source"><b>Fuente:</b> {% for m in cfg.modulos %}Módulo {{ "%02d"|format(m) }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
+      <div class="reports-card-actions"><a class="reports-action" href="{{ url_for('reportes.ver_reporte',numero=n) }}"><span>⌕</span> Ver datos <b>→</b></a><a class="reports-action reports-action-secondary" href="{{ url_for('reportes.generar_pdf',numero=n) }}" target="_blank" rel="noopener"><span>▤</span> Vista previa / imprimir</a></div>
+    </div><div class="reports-card-art"><img src="{{ url_for('static', filename='reportes/ilustraciones/reporte_' ~ '%02d'|format(n) ~ '_thumb.jpg') }}" alt="Ilustración exclusiva del reporte {{ n }}" loading="lazy"></div></article>
+  {% endfor %}
+  </section>
+</div>
+{% endblock %}

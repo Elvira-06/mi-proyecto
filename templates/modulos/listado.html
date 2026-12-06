@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ nombre }} | AutoAssembly MES{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="module-pill">MÓDULO {{ "%02d"|format(numero) }}</span><h1>{{ nombre }}</h1><p>Gestión especializada · búsqueda, seguimiento y mantenimiento de registros.</p></div><a class="btn btn-primary" href="{{ url_for('modulos.nuevo', numero=numero) }}">＋ Nuevo registro</a></section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Registros del módulo</h2><p>{{ registros|length }} resultado(s) encontrados</p></div><form class="search-form" method="get"><input name="q" value="{{ busqueda }}" placeholder="Buscar por código o datos del módulo"><button class="btn btn-soft">Buscar</button></form></div>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>CÓDIGO</th><th>DESCRIPCIÓN</th>{% for campo in campos[:3] %}<th>{{ campo[1] }}</th>{% endfor %}<th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+  {% for r in registros %}<tr><td>{{ r.id }}</td><td><b class="code">{{ r.codigo }}</b></td><td>{{ r.descripcion }}</td>{% for campo in campos[:3] %}<td>{{ r.get(campo[0], '') or '—' }}</td>{% endfor %}<td><span class="status">{{ r.estado or 'Sin estado' }}</span></td><td class="actions"><a class="action view" href="{{ url_for('modulos.detalle', numero=numero, registro_id=r.id) }}">Ver</a><a class="action edit" href="{{ url_for('modulos.editar', numero=numero, registro_id=r.id) }}">Editar</a><a class="action update" href="{{ url_for('modulos.actualizar', numero=numero, registro_id=r.id) }}">Actualizar</a><form method="post" action="{{ url_for('modulos.eliminar', numero=numero, registro_id=r.id) }}" onsubmit="return confirm('¿Confirmas eliminar este registro?')"><button class="action delete" type="submit">Eliminar</button></form></td></tr>
+  {% else %}<tr><td colspan="9" class="empty">No hay registros. Selecciona “Nuevo registro” para comenzar.</td></tr>{% endfor %}
+  </tbody></table></div><div class="panel-bottom"><span class="muted">Datos almacenados en SQLite · Módulo {{ '%02d'|format(numero) }}</span><button class="btn btn-soft" onclick="window.print()">Imprimir listado</button></div>
+</section>
+{% endblock %}

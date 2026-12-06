@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ seccion.nombre }} | AutoAssembly MES{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><span class="eyebrow">GESTIÓN Y CONTROL</span><h1>{{ seccion.nombre }}</h1><p>{{ seccion.descripcion }}</p></div>
+</section>
+<section class="panel" style="max-width:900px;margin-top:22px">
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
+    <div style="width:54px;height:54px;border-radius:16px;background:#fff0f8;color:#d84da8;display:grid;place-items:center;font-size:27px">{{ seccion.icono }}</div>
+    <div><h2 style="margin:0">{{ seccion.nombre }}</h2><p style="margin:5px 0 0;color:var(--muted)">{{ seccion.detalle }}</p></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="btn btn-primary" href="{{ destino }}">Abrir {{ seccion.nombre }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('inicio') }}">Volver al panel</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}{{ 'Editar' if editar else 'Nueva' }} configuración central{% endblock %}{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/modulo01.css') }}">
+<section class="page-heading"><div><span class="module-pill">MÓDULO 01 · CORE</span><h1>{{ 'Actualizar configuración' if editar else 'Registrar configuración central' }}</h1><p>Define los datos generales y el comportamiento de la instalación.</p></div><a class="btn btn-soft" href="{{ url_for('core01.inicio') }}">← Volver al módulo</a></section>
+<form method="post" class="core-form-shell"><div class="core-form-title"><span>⚙</span><div><h2>Datos generales del sistema</h2><p>Los campos marcados con * son obligatorios.</p></div></div><div class="core-form-grid">
+<label>Código único *<input name="codigo" value="{{ registro.codigo }}" placeholder="CORE-001" maxlength="40" required></label>
+<label>Nombre del sistema *<input name="nombre_sistema" value="{{ registro.nombre_sistema }}" required></label>
+<label>Empresa / organización *<input name="empresa" value="{{ registro.empresa }}" required></label>
+<label>Versión del sistema *<input name="version_sistema" value="{{ registro.version_sistema }}" placeholder="1.0.0" required></label>
+<label>Zona horaria<select name="zona_horaria">{% for v in ['America/Lima','America/Bogota','America/Santiago','America/Mexico_City','UTC'] %}<option {{ 'selected' if registro.zona_horaria==v else '' }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Idioma<select name="idioma">{% for v in ['Español','English','Português'] %}<option {{ 'selected' if registro.idioma==v else '' }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Moneda<select name="moneda">{% for v in ['PEN','USD','EUR','CLP','COP','MXN'] %}<option {{ 'selected' if registro.moneda==v else '' }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Entorno<select name="entorno">{% for v in ['Producción','Pruebas','Desarrollo'] %}<option {{ 'selected' if registro.entorno==v else '' }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Estado<select name="estado">{% for v in ['Activo','Pendiente','En revisión','Inactivo'] %}<option {{ 'selected' if registro.estado==v else '' }}>{{ v }}</option>{% endfor %}</select></label>
+<label class="core-check"><input type="checkbox" name="modo_mantenimiento" value="1" {{ 'checked' if registro.modo_mantenimiento else '' }}> Activar modo mantenimiento</label>
+<label class="full">Descripción / observaciones<textarea name="descripcion" rows="4" placeholder="Describe el propósito de esta configuración...">{{ registro.descripcion }}</textarea></label></div><div class="core-form-footer"><a class="btn btn-soft" href="{{ url_for('core01.inicio') }}">Cancelar</a><button class="btn btn-primary" type="submit">{{ 'Guardar cambios' if editar else 'Registrar configuración' }}</button></div></form>
+{% endblock %}

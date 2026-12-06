@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Detalle | {{ nombre }} | AutoAssembly MES{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="module-pill">MÓDULO {{ "%02d"|format(numero) }}</span><h1>Detalle del registro</h1><p>{{ nombre }}</p></div><div class="heading-actions"><a class="btn btn-soft" href="{{ url_for('modulos.listado', numero=numero) }}">← Volver</a><a class="btn btn-primary" href="{{ url_for('modulos.editar', numero=numero, registro_id=registro.id) }}">Editar registro</a></div></section>
+<section class="form-panel"><div class="form-intro"><span class="large-flower">✿</span><div><h2>{{ registro.codigo }}</h2><p>{{ registro.descripcion }}</p></div></div>
+<div class="detail-grid"><div><small>Estado</small><b>{{ registro.estatus_id }}</b></div><div><small>Fecha de creación</small><b>{{ registro.created_at }}</b></div></div>
+<h3 class="subheading">Información específica del módulo</h3><div class="module-detail-grid">
+{% for campo in campos %}<div><small>{{ campo[1] }}</small><b>{{ detalle_campos.get(campo[0], '—') or '—' }}</b></div>{% endfor %}
+</div>
+{% if numero == 4 %}
+<h3 class="subheading">Kardex · Registrar movimiento</h3>
+<form method="post" action="{{ url_for('modulos.movimiento_inventario', registro_id=registro.id) }}" class="data-form movement-form">
+<label>Tipo de movimiento</label><select name="tipo" required><option value="Entrada">Entrada</option><option value="Salida">Salida</option></select>
+<label>Cantidad</label><input type="number" name="cantidad" min="0.001" step="0.001" required>
+<label>Documento / referencia</label><input name="referencia" placeholder="OC, vale, guía..." required>
+<label>Observación</label><input name="observacion" placeholder="Motivo del movimiento">
+<button class="btn btn-primary" type="submit">Registrar movimiento</button></form>
+<h3 class="subheading">Historial de movimientos</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Cantidad</th><th>Stock resultante</th><th>Referencia</th></tr></thead><tbody>{% for m in movimientos %}<tr><td>{{ m.fecha }}</td><td>{{ m.tipo }}</td><td>{{ m.cantidad }}</td><td>{{ m.stock_resultante }}</td><td>{{ m.referencia }}</td></tr>{% else %}<tr><td colspan="5" class="empty">Todavía no hay movimientos.</td></tr>{% endfor %}</tbody></table></div>
+{% endif %}
+{% if numero == 8 %}
+<h3 class="subheading">Órdenes de mantenimiento</h3><form method="post" action="{{ url_for('modulos.orden_mantenimiento', registro_id=registro.id) }}" class="data-form movement-form">
+<label>Tipo</label><select name="tipo"><option>Preventivo</option><option>Correctivo</option><option>Predictivo</option></select><label>Fecha programada</label><input type="date" name="fecha" required><label>Técnico responsable</label><input name="tecnico" required><label>Descripción del trabajo</label><textarea name="descripcion" required></textarea><label>Prioridad</label><select name="prioridad"><option>Crítica</option><option>Alta</option><option selected>Media</option><option>Baja</option></select><button class="btn btn-primary">Programar mantenimiento</button></form>
+<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Técnico</th><th>Descripción</th><th>Prioridad</th><th>Estado / acción</th></tr></thead><tbody>{% for o in ordenes %}<tr><td>{{ o.fecha }}</td><td>{{ o.tipo }}</td><td>{{ o.tecnico }}</td><td>{{ o.descripcion }}</td><td>{{ o.prioridad }}</td><td><form method="post" action="{{ url_for('modulos.actualizar_estado_mantenimiento', orden_id=o.id) }}" class="inline-status"><select name="estado"><option {% if o.estado == 'Programada' %}selected{% endif %}>Programada</option><option {% if o.estado == 'En ejecución' %}selected{% endif %}>En ejecución</option><option {% if o.estado == 'Completada' %}selected{% endif %}>Completada</option><option {% if o.estado == 'Cancelada' %}selected{% endif %}>Cancelada</option></select><button class="action edit">Guardar</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty">No hay órdenes registradas.</td></tr>{% endfor %}</tbody></table></div>
+{% endif %}
+<h3 class="subheading">Asignar responsable</h3><form method="post" action="{{ url_for('modulos.asignar', numero=numero, registro_id=registro.id) }}" class="data-form movement-form"><label>Usuario</label><select name="usuario_id" required>{% for u in usuarios %}<option value="{{ u.id }}">{{ u.nombre }} · {{ u.rol or 'Usuario' }}</option>{% endfor %}</select><label>Estado de asignación</label><input name="estado" value="Asignado" required><button class="btn btn-primary" type="submit">Guardar asignación</button></form>
+<h3 class="subheading">Historial de asignaciones</h3><div class="table-wrap"><table><thead><tr><th>Responsable</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>{% for a in asignaciones %}<tr><td>{{ a.usuario or 'Sin usuario' }}</td><td>{{ a.estado }}</td><td>{{ a.fecha_asignacion }}</td></tr>{% else %}<tr><td colspan="3" class="empty">Todavía no hay asignaciones.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

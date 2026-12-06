@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} · Módulo {{ '%02d'|format(numero) }} | AutoAssembly MES{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="module-pill">MÓDULO {{ '%02d'|format(numero) }} · {{ nombre }}</span><h1>{{ titulo }}</h1><p>{{ descripcion }}.</p></div><a class="btn btn-primary" href="{{ url_for('modulos.listado', numero=numero) }}">Gestión de registros →</a></section>
+<section class="panel technical-table-panel"><div class="panel-heading"><div><h2>{{ titulo }}</h2><p>{{ filas|length }} registro(s) encontrados · máximo 200 filas</p></div><span class="table-source-chip">{% if vista == "base" %}DATOS PRINCIPALES{% elif vista == "configuracion" %}AJUSTES DEL MÓDULO{% else %}VÍNCULOS DEL MÓDULO{% endif %}</span></div>
+<div class="table-wrap"><table><thead><tr>{% for columna in columnas %}<th>{{ columna|replace('_',' ')|upper }}</th>{% endfor %}</tr></thead><tbody>{% for fila in filas %}<tr>{% for columna in columnas %}<td>{{ fila[columna] if fila[columna] is not none else '—' }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ columnas|length or 1 }}" class="empty">Esta tabla todavía no contiene registros.</td></tr>{% endfor %}</tbody></table></div><div class="panel-bottom"><span class="muted">Vista de solo consulta · Los datos se administran desde Gestión de registros.</span><a class="btn btn-soft" href="{{ url_for('modulos.listado', numero=numero) }}">Abrir módulo</a></div></section>
+{% if vista == 'base' %}
+<section class="panel technical-table-panel module-fields-panel">
+  <div class="panel-heading"><div><span class="module-pill">CAMPOS PROPIOS DEL MÓDULO {{ '%02d'|format(numero) }}</span><h2>Datos funcionales de {{ nombre }}</h2><p>Estos campos son específicos de este módulo y se completan desde Gestión de registros.</p></div><span class="table-source-chip">INFORMACIÓN COMPLEMENTARIA</span></div>
+  <div class="table-wrap"><table><thead><tr>{% for columna in detalle_columnas %}{% if columna not in ['id','base_id','updated_at'] %}<th>{{ columna|replace('_',' ')|upper }}</th>{% endif %}{% endfor %}</tr></thead><tbody>
+  {% for fila in detalle_filas %}<tr>{% for columna in detalle_columnas %}{% if columna not in ['id','base_id','updated_at'] %}<td>{{ fila[columna] if fila[columna] is not none and fila[columna] != '' else '—' }}</td>{% endif %}{% endfor %}</tr>{% else %}<tr><td colspan="{{ (detalle_columnas|length - 3) if detalle_columnas|length > 3 else 1 }}" class="empty">Todavía no hay datos funcionales registrados para este módulo.</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="panel-bottom"><span class="muted">Datos funcionales del módulo · {{ detalle_filas|length }} registro(s).</span><a class="btn btn-primary" href="{{ url_for('modulos.listado', numero=numero) }}">Registrar / actualizar datos →</a></div>
+</section>
+{% endif %}
+{% endblock %}

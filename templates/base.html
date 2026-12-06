@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f8f7">
+  <title>{% block title %}AutoAssembly MES{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}?v=20261122-premium">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/impresion_global.css') }}?v=20261203-1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tema_rosa_turquesa.css') }}?v=20261130-rendimiento-final">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fondo_global_autoassembly.css') }}?v=20261201-global-bg">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/menu_glossy_edith.css') }}?v=20261201-segundo-diseno">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tablas_color_edith.css') }}?v=20261205-tablas-rosa-turquesa-intensas">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gestion_menu_moderno.css') }}?v=20261202-gestion-premium-global-fix">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reportes_pdf_referencia.css') }}?v=20261202-reportes-ref-1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/colores_reportes_edith.css') }}?v=20261205-colores-fuertes-reportes">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modulo01_colores_referencia.css') }}?v=20261205-1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/panel_principal_diseno_azul.css') }}?v=20261205-panel-1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/menu_fondo_fabrica_transparente.css') }}?v=20261205-menu-fabrica-2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tablas_colores_extra_edith.css') }}?v=20261205-2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reportes_colores_vibrantes.css') }}?v=20261205-4">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tablas_modulos_colores.css') }}?v=20261205-3">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio_carro_topbar_color.css') }}?v=20261205-color-1">
+</head>
+<body data-page="{{ request.path }}">
+<div class="layout">
+  <aside class="sidebar" id="appSidebar">
+    <a class="brand" href="{{ url_for('inicio') }}" aria-label="AutoAssembly MES, panel principal">
+      <span class="brand-car" aria-hidden="true">
+        <svg viewBox="0 0 180 90" role="presentation" focusable="false">
+          <defs>
+            <linearGradient id="aaBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff93e2"/><stop offset=".45" stop-color="#f0229f"/><stop offset="1" stop-color="#8f1796"/></linearGradient>
+            <linearGradient id="aaGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0feff"/><stop offset=".55" stop-color="#7fe3ee"/><stop offset="1" stop-color="#139fc0"/></linearGradient>
+            <linearGradient id="aaRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb9e6"/></linearGradient>
+            <linearGradient id="aaShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="aaBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff7a8" stop-opacity=".8"/><stop offset="1" stop-color="#fff7a8" stop-opacity="0"/></linearGradient>
+            <radialGradient id="aaBadge" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#8ffaf4"/><stop offset="1" stop-color="#058b99"/></radialGradient>
+          </defs>
+          <ellipse cx="90" cy="82" rx="74" ry="5" fill="#3b0a4d" opacity=".3"/>
+          <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 44h15" opacity=".75"/><path d="M7 53h12" opacity=".55"/><path d="M5 62h10" opacity=".4"/></g>
+          <path d="M155 48l24-9v28l-24-7Z" fill="url(#aaBeam)"/>
+          <path d="M20 48l-7-7 17-1 3 6Z" fill="#7a1280" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M16 62c-2-7 0-12 8-14l16-3c7-11 18-19 34-21h30c12 0 22 7 30 17l16 4c9 2 14 7 14 13v5c0 2-2 4-4 4h-16a16 16 0 0 0-32 0H66a16 16 0 0 0-32 0H20c-2 0-4-2-4-5Z" fill="url(#aaBody)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M44 44c8-10 18-16 32-17h26c10 0 18 6 26 17-30-4-58-4-84 0Z" fill="url(#aaShine)" opacity=".55"/>
+          <path d="M56 44c6-10 14-14 24-15h22c9 0 15 6 22 15Z" fill="url(#aaGlass)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M92 29v15" stroke="#fff" stroke-width="2.2"/>
+          <path d="M66 41l10-11h5l-10 11ZM98 41l9-11h4l-9 11Z" fill="#fff" opacity=".55"/>
+          <path d="M26 56c40-4 90-4 138 0" stroke="#10e3da" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M92 44v13" stroke="#6d0f72" stroke-width="1.5" opacity=".5"/><rect x="97" y="49" width="10" height="2.8" rx="1.4" fill="#fff" opacity=".9"/>
+          <path d="M152 50c7 1 12 4 14 8l-15 1Z" fill="#fffbd0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M16 52h7v8h-5Z" fill="#ff2f63" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+          <g><circle cx="50" cy="67" r="15" fill="#241038" stroke="#fff" stroke-width="2"/><circle cx="50" cy="67" r="10.5" fill="url(#aaRim)"/><circle cx="50" cy="67" r="10.5" fill="none" stroke="#08c9c9" stroke-width="1.4"/><g stroke="#7f84b8" stroke-width="2.4" stroke-linecap="round"><path d="M50 67L50.0 57.5"/><path d="M50 67L59.0 64.1"/><path d="M50 67L55.6 74.7"/><path d="M50 67L44.4 74.7"/><path d="M50 67L41.0 64.1"/></g><circle cx="50" cy="67" r="3.4" fill="#08afb3" stroke="#fff" stroke-width="1"/></g>
+          <g><circle cx="130" cy="67" r="15" fill="#241038" stroke="#fff" stroke-width="2"/><circle cx="130" cy="67" r="10.5" fill="url(#aaRim)"/><circle cx="130" cy="67" r="10.5" fill="none" stroke="#08c9c9" stroke-width="1.4"/><g stroke="#7f84b8" stroke-width="2.4" stroke-linecap="round"><path d="M130 67L130.0 57.5"/><path d="M130 67L139.0 64.1"/><path d="M130 67L135.6 74.7"/><path d="M130 67L124.4 74.7"/><path d="M130 67L121.0 64.1"/></g><circle cx="130" cy="67" r="3.4" fill="#08afb3" stroke="#fff" stroke-width="1"/></g>
+          <g transform="translate(152 17)"><circle r="14" fill="url(#aaBadge)" stroke="#fff" stroke-width="2.4"/><circle r="5.4" fill="none" stroke="#fff" stroke-width="2.4"/><g stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M0-10.5v-2.5M0 10.5v2.5M-10.5 0h-2.5M10.5 0h2.5M-7.4-7.4l-1.8-1.8M7.4 7.4l1.8 1.8M-7.4 7.4l-1.8 1.8M7.4-7.4l1.8-1.8"/></g></g>
+          <g fill="#fff"><path d="M118 10l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6Z" opacity=".9"/><path d="M30 22l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1Z" opacity=".7"/></g>
+        </svg>
+      </span>
+      <strong>AutoAssembly <em>MES</em></strong>
+      <small>MANUFACTURING EXECUTION SYSTEM</small>
+    </a>
+    <div class="sidebar-user">
+      <img class="user-avatar" src="{{ url_for('static', filename='img/avatar-ingeniera.webp') }}" alt="Perfil de administradora">
+      <span><b>{{ usuario_sesion }}</b><small><i></i> Sesión activa · {{ rol_sesion }}</small></span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link {% if request.endpoint == 'inicio' %}active{% endif %}" href="{{ url_for('inicio') }}"><span class="nav-icon">⌂</span>Inicio</a>
+      <p class="nav-heading">MÓDULOS DISPONIBLES</p>
+      <div class="module-accordion-list">
+      {% for n, nombre in modulos.items() %}
+        {% set is_open = request.view_args and request.view_args.get('numero')|int == n %}
+        <section class="module-accordion {% if is_open %}is-open{% endif %}">
+          <button class="module-accordion-trigger" type="button" aria-expanded="{{ 'true' if is_open else 'false' }}" aria-controls="module-submenu-{{ n }}">
+            <img src="{{ url_for('static', filename='img/modulos/modulo-' ~ '%02d'|format(n) ~ '.webp') }}" alt="" loading="lazy">
+            <span class="module-accordion-name"><small>MÓDULO {{ '%02d'|format(n) }}</small><b>{{ nombre }}</b></span>
+            <span class="module-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="module-submenu" id="module-submenu-{{ n }}" {% if not is_open %}hidden{% endif %}>
+            <a href="{{ url_for('modulos.vista_tabla', numero=n, vista='base') }}" class="{% if is_open and request.view_args.get('vista') == 'base' %}current{% endif %}"><span>▧</span>Tabla base</a>
+            <a href="{{ url_for('modulos.vista_tabla', numero=n, vista='configuracion') }}" class="{% if is_open and request.view_args.get('vista') == 'configuracion' %}current{% endif %}"><span>⚙</span>Configuración</a>
+            <a href="{{ url_for('modulos.vista_tabla', numero=n, vista='relaciones') }}" class="{% if is_open and request.view_args.get('vista') == 'relaciones' %}current{% endif %}"><span>⌘</span>Relaciones</a>
+            <a href="{{ url_for('modulos.listado', numero=n) }}"><span>☷</span>Gestión de registros</a>
+          </div>
+        </section>
+      {% endfor %}
+      </div>
+      <p class="nav-heading">GESTIÓN Y CONTROL</p>
+      <div class="module-accordion-list gestion-accordion-list">
+        <section class="module-accordion gestion-accordion {% if request.path.startswith('/gestion-control/reportes-pdf') %}is-open{% endif %}">
+          <button class="module-accordion-trigger gestion-accordion-trigger" type="button" aria-expanded="{{ 'true' if request.path.startswith('/gestion-control/reportes-pdf') else 'false' }}" aria-controls="gestion-reportes-submenu">
+            <span class="gestion-accordion-icon">▤</span>
+            <span class="module-accordion-name"><small>GESTIÓN 01</small><b>Reportes PDF</b></span>
+            <span class="module-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="module-submenu" id="gestion-reportes-submenu" {% if not request.path.startswith('/gestion-control/reportes-pdf') %}hidden{% endif %}>
+            <a href="{{ url_for('gestion_reportes_pdf.inicio') }}" class="{% if request.path.startswith('/gestion-control/reportes-pdf') %}current{% endif %}"><span>▤</span>Centro de reportes</a>
+          </div>
+        </section>
+        <section class="module-accordion gestion-accordion {% if request.path.startswith('/gestion-control/configuracion') %}is-open{% endif %}">
+          <button class="module-accordion-trigger gestion-accordion-trigger" type="button" aria-expanded="{{ 'true' if request.path.startswith('/gestion-control/configuracion') else 'false' }}" aria-controls="gestion-configuracion-submenu">
+            <span class="gestion-accordion-icon">⚙</span>
+            <span class="module-accordion-name"><small>GESTIÓN 02</small><b>Configuración</b></span>
+            <span class="module-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="module-submenu" id="gestion-configuracion-submenu" {% if not request.path.startswith('/gestion-control/configuracion') %}hidden{% endif %}>
+            <a href="{{ url_for('gestion_configuracion.inicio') }}" class="{% if request.path.startswith('/gestion-control/configuracion') %}current{% endif %}"><span>⚙</span>Parámetros del sistema</a>
+          </div>
+        </section>
+        <section class="module-accordion gestion-accordion {% if request.path.startswith('/gestion-control/usuarios') %}is-open{% endif %}">
+          <button class="module-accordion-trigger gestion-accordion-trigger" type="button" aria-expanded="{{ 'true' if request.path.startswith('/gestion-control/usuarios') else 'false' }}" aria-controls="gestion-usuarios-submenu">
+            <span class="gestion-accordion-icon">♙</span>
+            <span class="module-accordion-name"><small>GESTIÓN 03</small><b>Usuarios</b></span>
+            <span class="module-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="module-submenu" id="gestion-usuarios-submenu" {% if not request.path.startswith('/gestion-control/usuarios') %}hidden{% endif %}>
+            <a href="{{ url_for('gestion_usuarios.inicio') }}" class="{% if request.path.startswith('/gestion-control/usuarios') %}current{% endif %}"><span>♙</span>Administrar usuarios</a>
+          </div>
+        </section>
+        <section class="module-accordion gestion-accordion {% if request.path.startswith('/gestion-control/auditoria') %}is-open{% endif %}">
+          <button class="module-accordion-trigger gestion-accordion-trigger" type="button" aria-expanded="{{ 'true' if request.path.startswith('/gestion-control/auditoria') else 'false' }}" aria-controls="gestion-auditoria-submenu">
+            <span class="gestion-accordion-icon">◷</span>
+            <span class="module-accordion-name"><small>GESTIÓN 04</small><b>Auditoría</b></span>
+            <span class="module-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="module-submenu" id="gestion-auditoria-submenu" {% if not request.path.startswith('/gestion-control/auditoria') %}hidden{% endif %}>
+            <a href="{{ url_for('gestion_auditoria.inicio') }}" class="{% if request.path.startswith('/gestion-control/auditoria') %}current{% endif %}"><span>◷</span>Bitácora de actividad</a>
+          </div>
+        </section>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-menu" type="button" data-sidebar-toggle aria-label="Mostrar u ocultar menú" aria-controls="appSidebar" aria-expanded="true">☰</button>
+        <div><div class="eyebrow">SISTEMA DE GESTIÓN INDUSTRIAL</div><div class="topbar-title">{{ "AutoAssembly MES" if request.endpoint == 'inicio' else "Tu espacio de trabajo" }}</div></div>
+      </div>
+      <div class="topbar-right">
+        <a class="topbar-date" href="{{ url_for('gestion_auditoria.inicio') }}" title="Consultar actividad del sistema">▦ &nbsp; {{ now.strftime('%d/%m/%Y') if now is defined else 'Panel de administración' }} &nbsp; · &nbsp; ◷ {{ now.strftime('%H:%M:%S') if now is defined else '' }}</a>
+        <a class="notification" href="{{ url_for('gestion_auditoria.inicio') }}" aria-label="Ver actividad reciente">♧<i>{{ resumen.actividad|length if resumen is defined else '•' }}</i></a>
+        <a class="topbar-settings" href="{{ url_for('core01.parametros') }}" aria-label="Configuración del sistema" title="Configuración">⚙</a>
+        <button class="global-print-button" type="button" onclick="window.print()" title="Imprimir esta pantalla" aria-label="Imprimir esta pantalla"><span aria-hidden="true">▤</span> Imprimir</button>
+        <a class="profile" href="{{ url_for('gestion_usuarios.inicio') }}"><img class="profile-avatar-img" src="{{ url_for('static', filename='img/avatar-ingeniera.webp') }}" alt=""><span><b>{{ usuario_sesion }}</b><small>{{ rol_sesion }}</small></span></a>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="logout-form"><button class="topbar-settings" type="submit" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button></form>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+    <footer class="footer"><span>AutoAssembly MES v1.0.0</span><span>Desarrollado con <b>♥</b> para la industria</span><span>© 2026 AutoAssembly. Todos los derechos reservados.</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/principal.js') }}"></script>
+</body>
+</html>
