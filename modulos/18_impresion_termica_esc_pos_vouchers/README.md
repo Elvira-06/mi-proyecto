@@ -1,1 +1,0 @@
-# Módulo 18: Impresión Térmica ESC/POS & Vouchers\n\nContiene las capas separadas: `model.py` (Modelo), `controller.py` y `routes.py` (Controlador/rutas), y `templates/` (Vista). El CRUD existente se conserva en el proyecto base mientras se desarrolla la lógica especializada de este módulo por etapas.\n
